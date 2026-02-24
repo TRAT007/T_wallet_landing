@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>eFUNDZZ — India's Smartest Loan Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#000508;
+  --s1:#060e1c;
+  --s2:#080d18;
+  --orange:#FF6000;
+  --orange2:#FF8C00;
+  --sky:#00BFFF;
+  --sea:#00C9A7;
+  --gold:#FFB300;
+  --purple:#C084FC;
+  --red:#FF4444;
+  --t:#E8F4FF;
+  --t2:#A0BAD8;
+  --dim:#3D5070;
+  --border:rgba(0,191,255,0.12);
+  --glow-o:rgba(255,96,0,0.25);
+  --glow-s:rgba(0,191,255,0.2);
+  --glow-sea:rgba(0,201,167,0.2);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{
+  font-family:'Exo 2',sans-serif;
+  background:var(--bg);
+  color:var(--t);
+  overflow-x:hidden;
+  cursor:none;
+}
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:0.022;pointer-events:none;z-index:9990;
+}
+
+/* CURSOR */
+.csr{
+  width:10px;height:10px;
+  background:var(--sky);border-radius:50%;
+  position:fixed;pointer-events:none;z-index:99999;
+  transform:translate(-50%,-50%);
+  mix-blend-mode:screen;
+  transition:width .15s,height .15s,background .3s;
+}
+.csr-ring{
+  width:32px;height:32px;
+  border:1.5px solid rgba(0,191,255,0.4);
+  border-radius:50%;
+  position:fixed;pointer-events:none;z-index:99998;
+  transform:translate(-50%,-50%);
+  transition:width .3s,height .3s,border-color .3s;
+}
+.csr-ring2{
+  width:52px;height:52px;
+  border:1px solid rgba(0,191,255,0.15);
+  border-radius:50%;
+  position:fixed;pointer-events:none;z-index:99997;
+  transform:translate(-50%,-50%);
+}
+.csr.expand{width:18px;height:18px;}
+.csr-ring.expand{width:54px;height:54px;border-color:rgba(0,191,255,0.2);}
+
+/* PRELOADER */
+#pre{
+  position:fixed;inset:0;background:var(--bg);z-index:9500;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0;
+  transition:opacity .8s ease,visibility .8s ease;
+}
+#pre.out{opacity:0;visibility:hidden;}
+.pre-scene{position:relative;width:280px;height:280px;display:flex;align-items:center;justify-content:center;}
+.pre-e{
+  font-family:'Orbitron',sans-serif;
+  font-size:72px;font-weight:900;
+  color:var(--orange);
+  text-shadow:0 0 30px var(--orange),0 0 60px rgba(255,96,0,0.4);
+  position:relative;z-index:2;
+  animation:eGlow 2s ease-in-out infinite;
+}
+@keyframes eGlow{0%,100%{text-shadow:0 0 30px var(--orange),0 0 60px rgba(255,96,0,0.4);}50%{text-shadow:0 0 50px var(--orange),0 0 100px rgba(255,96,0,0.6),0 0 140px rgba(255,96,0,0.2);}}
+.pre-orbit{position:absolute;inset:0;animation:orbitSpin 5s linear infinite;}
+@keyframes orbitSpin{to{transform:rotate(360deg);}}
+.pre-icon{
+  position:absolute;
+  width:36px;height:36px;
+  background:rgba(0,10,20,0.9);
+  border:1px solid var(--sky);
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;
+  box-shadow:0 0 12px rgba(0,191,255,0.3);
+  top:50%;left:50%;
+  transform-origin:0 0;
+  opacity:0;
+  animation:iconAppear 0.4s ease forwards;
+}
+@keyframes iconAppear{to{opacity:1;}}
+.pre-bar-wrap{
+  margin-top:40px;
+  width:220px;height:2px;
+  background:rgba(0,191,255,0.1);
+  border-radius:2px;overflow:hidden;
+}
+.pre-bar{
+  height:100%;width:0;
+  background:linear-gradient(90deg,var(--orange),var(--sky));
+  border-radius:2px;
+  animation:barFill 2.5s cubic-bezier(.4,0,.2,1) forwards;
+}
+@keyframes barFill{to{width:100%;}}
+.pre-status{
+  font-family:'Rajdhani',sans-serif;
+  font-size:11px;letter-spacing:0.15em;
+  color:var(--sky);
+  margin-top:14px;
+  opacity:0.7;
+  text-transform:uppercase;
+}
+
+/* SCANLINES */
+body::before{
+  content:'';position:fixed;inset:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px);
+  pointer-events:none;z-index:9989;animation:scanMove 8s linear infinite;
+}
+@keyframes scanMove{to{background-position:0 100%;}}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  padding:0 5vw;
+  height:64px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(0,5,8,0.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.nav-brand{
+  font-family:'Orbitron',sans-serif;
+  font-size:22px;font-weight:900;
+  color:var(--orange);
+  text-shadow:0 0 20px rgba(255,96,0,0.4);
+  letter-spacing:0.05em;
+}
+.nav-brand span{color:var(--sky);}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{
+  font-family:'Rajdhani',sans-serif;
+  font-size:13px;font-weight:600;letter-spacing:0.1em;
+  color:var(--t2);text-decoration:none;
+  text-transform:uppercase;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--sky);}
+.nav-cta{
+  font-family:'Rajdhani',sans-serif;
+  font-size:13px;font-weight:700;letter-spacing:0.1em;
+  text-transform:uppercase;
+  background:linear-gradient(135deg,var(--orange),var(--orange2));
+  color:#fff;
+  border:none;cursor:none;
+  padding:9px 22px;border-radius:4px;
+  box-shadow:0 0 20px rgba(255,96,0,0.3);
+  transition:box-shadow .2s;
+}
+.nav-cta:hover{box-shadow:0 0 30px rgba(255,96,0,0.5);}
+
+/* SECTIONS */
+section{padding:100px 5vw;}
+.section-tag{
+  font-family:'Rajdhani',sans-serif;
+  font-size:11px;font-weight:600;letter-spacing:0.25em;
+  color:var(--sky);text-transform:uppercase;
+  margin-bottom:12px;
+  display:flex;align-items:center;gap:8px;
+}
+.section-tag::before{content:'';width:24px;height:1px;background:var(--sky);}
+.section-h{
+  font-family:'Orbitron',sans-serif;
+  font-size:clamp(28px,4vw,48px);
+  font-weight:700;
+  color:var(--orange);
+  line-height:1.15;
+  margin-bottom:16px;
+}
+.section-sub{
+  font-size:16px;color:var(--t2);
+  max-width:580px;line-height:1.7;
+  margin-bottom:48px;
+}
+
+/* HERO */
+#hero{
+  min-height:100vh;padding-top:64px;
+  display:flex;align-items:center;
+  position:relative;overflow:hidden;
+}
+.hero-stars{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse at 20% 50%,rgba(0,191,255,0.05) 0%,transparent 60%),
+             radial-gradient(ellipse at 80% 20%,rgba(255,96,0,0.04) 0%,transparent 50%);
+}
+.hero-stars::before,.hero-stars::after{
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(1px 1px at var(--x,30%) var(--y,40%),rgba(255,255,255,0.6) 0%,transparent 100%);
+}
+.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle 3s ease-in-out infinite;}
+@keyframes twinkle{0%,100%{opacity:0.3;}50%{opacity:1;}}
+.hero-inner{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;align-items:center;
+  width:100%;max-width:1300px;margin:0 auto;
+  position:relative;z-index:2;
+}
+.hero-text{padding-left:0;}
+.hero-kicker{
+  font-family:'Rajdhani',sans-serif;
+  font-size:12px;font-weight:600;letter-spacing:0.3em;
+  color:var(--sky);text-transform:uppercase;
+  margin-bottom:20px;display:flex;align-items:center;gap:10px;
+}
+.hero-kicker::before{content:'';width:30px;height:1px;background:var(--sky);}
+.hero-h1{
+  font-family:'Orbitron',sans-serif;
+  font-size:clamp(32px,4.5vw,58px);
+  font-weight:900;line-height:1.1;
+  margin-bottom:24px;
+  letter-spacing:-0.02em;
+}
+.hero-h1 .line1{color:var(--t);}
+.hero-h1 .line2{
+  background:linear-gradient(135deg,var(--orange),var(--orange2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-h1 .line3{color:var(--sky);}
+.hero-p{
+  font-size:16px;color:var(--t2);line-height:1.7;
+  max-width:460px;margin-bottom:32px;
+}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:40px;}
+.btn-primary{
+  font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;
+  letter-spacing:0.1em;text-transform:uppercase;
+  background:linear-gradient(135deg,var(--orange),var(--orange2));
+  color:#fff;border:none;cursor:none;
+  padding:14px 32px;border-radius:4px;
+  box-shadow:0 0 25px rgba(255,96,0,0.35);
+  transition:all .25s;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));
+}
+.btn-primary:hover{box-shadow:0 0 40px rgba(255,96,0,0.55);transform:translateY(-2px);}
+.btn-secondary{
+  font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:600;
+  letter-spacing:0.1em;text-transform:uppercase;
+  background:transparent;
+  color:var(--sky);
+  border:1px solid rgba(0,191,255,0.4);
+  cursor:none;padding:14px 32px;border-radius:4px;
+  transition:all .25s;
+}
+.btn-secondary:hover{background:rgba(0,191,255,0.08);border-color:var(--sky);}
+.hero-badges{display:flex;gap:12px;flex-wrap:wrap;}
+.badge{
+  font-family:'Rajdhani',sans-serif;
+  font-size:11px;font-weight:600;letter-spacing:0.1em;
+  text-transform:uppercase;
+  padding:6px 12px;border-radius:3px;
+  background:rgba(0,191,255,0.07);
+  border:1px solid rgba(0,191,255,0.2);
+  color:var(--sky);
+}
+
+/* 3D ORBIT SCENE */
+.orbit-scene{
+  position:relative;
+  width:360px;height:360px;
+  display:flex;align-items:center;justify-content:center;
+  perspective:800px;
+}
+.orbit-e{
+  font-family:'Orbitron',sans-serif;
+  font-size:110px;font-weight:900;
+  color:var(--orange);
+  text-shadow:0 0 40px var(--orange),0 0 80px rgba(255,96,0,0.4);
+  position:relative;z-index:3;
+  animation:eGlow 3s ease-in-out infinite;
+}
+.orbit-ring1,.orbit-ring2,.orbit-ring3{
+  position:absolute;border-radius:50%;
+  border:1px solid;
+  animation:ringPulse 2.5s ease-in-out infinite;
+}
+.orbit-ring1{width:140px;height:140px;border-color:rgba(255,96,0,0.3);animation-delay:0s;}
+.orbit-ring2{width:200px;height:200px;border-color:rgba(0,191,255,0.2);animation-delay:.5s;}
+.orbit-ring3{width:270px;height:270px;border-color:rgba(0,201,167,0.15);animation-delay:1s;}
+@keyframes ringPulse{0%,100%{opacity:0.6;}50%{opacity:1;}}
+.orbit-icons-wrap{
+  position:absolute;inset:0;
+  transform-style:preserve-3d;
+  animation:orbit3d 18s linear infinite;
+}
+@keyframes orbit3d{to{transform:rotateY(360deg);}}
+.oi{
+  position:absolute;
+  width:44px;height:44px;
+  background:rgba(0,8,18,0.9);
+  border:1px solid var(--sky);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;
+  box-shadow:0 0 16px rgba(0,191,255,0.25);
+  top:50%;left:50%;
+  margin:-22px 0 0 -22px;
+  transition:box-shadow .3s;
+}
+.oi:hover{box-shadow:0 0 30px rgba(0,191,255,0.5);}
+
+/* TICKER */
+.ticker-wrap{
+  background:rgba(0,191,255,0.04);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:14px 0;overflow:hidden;
+}
+.ticker-track{
+  display:flex;gap:0;
+  animation:tickerScroll 30s linear infinite;
+  white-space:nowrap;width:max-content;
+}
+.ticker-track:hover{animation-play-state:paused;}
+@keyframes tickerScroll{to{transform:translateX(-50%);}}
+.tick-item{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:0 32px;
+  font-family:'Rajdhani',sans-serif;
+  font-size:13px;font-weight:600;letter-spacing:0.08em;
+  color:var(--t2);
+  border-right:1px solid var(--border);
+}
+.tick-item .rate{color:var(--sea);font-weight:700;}
+.tick-item .dot{width:6px;height:6px;border-radius:50%;background:var(--sky);opacity:0.5;}
+
+/* BANKS SECTION */
+#banks{padding:100px 0;text-align:center;overflow:hidden;}
+.banks-header{padding:0 5vw;margin-bottom:60px;}
+.bank-cylinder-wrap{
+  position:relative;
+  width:100%;
+  height:420px;
+  perspective:1100px;
+  --mx:50%;--my:50%;
+}
+.bank-cylinder-wrap::after{
+  content:'';
+  position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:radial-gradient(circle 280px at var(--mx) var(--my),transparent 0%,rgba(0,5,8,0.85) 100%);
+  transition:background .1s;
+}
+.bank-cylinder-wrap.revealed::after{
+  background:radial-gradient(circle 280px at var(--mx) var(--my),transparent 40%,rgba(0,5,8,0.92) 100%);
+}
+.bank-cylinder{
+  position:absolute;
+  inset:0;
+  transform-style:preserve-3d;
+  animation:cylSpin 30s linear infinite;
+}
+@keyframes cylSpin{to{transform:rotateY(360deg);}}
+.bank-pill{
+  position:absolute;
+  width:160px;
+  top:50%;left:50%;
+  background:rgba(4,12,24,0.95);
+  border:1px solid rgba(0,191,255,0.2);
+  border-radius:8px;
+  padding:10px 14px;
+  display:flex;align-items:center;gap:8px;
+  transform-origin:0 0;
+  transition:border-color .3s;
+}
+.bank-pill:hover{border-color:var(--sky);}
+.bank-pill .logo{
+  font-family:'Orbitron',sans-serif;
+  font-size:10px;font-weight:700;
+  color:var(--orange);
+  background:rgba(255,96,0,0.1);
+  border:1px solid rgba(255,96,0,0.2);
+  border-radius:4px;
+  padding:3px 6px;min-width:34px;text-align:center;
+  white-space:nowrap;
+}
+.bank-pill .bname{
+  font-family:'Exo 2',sans-serif;
+  font-size:11px;font-weight:600;
+  color:var(--t2);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  max-width:90px;
+}
+.bank-pill .digital{
+  font-family:'Rajdhani',sans-serif;
+  font-size:9px;font-weight:600;letter-spacing:0.08em;
+  color:var(--sea);
+  opacity:0;transition:opacity .3s;
+  position:absolute;right:10px;top:4px;
+}
+.bank-pill:hover .digital{opacity:1;}
+.cyl-hint{
+  position:absolute;bottom:20px;left:50%;transform:translateX(-50%);
+  font-family:'Rajdhani',sans-serif;font-size:12px;letter-spacing:0.15em;
+  color:var(--sky);opacity:0.5;text-transform:uppercase;z-index:5;
+}
+
+/* PRODUCTS */
+#products{background:linear-gradient(180deg,var(--bg) 0%,rgba(0,8,16,0.8) 50%,var(--bg) 100%);}
+.products-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+  margin-top:48px;
+}
+.prod-card-wrap{height:300px;perspective:1000px;cursor:none;}
+.prod-card{
+  position:relative;width:100%;height:100%;
+  transform-style:preserve-3d;
+  transition:transform .8s cubic-bezier(.34,1.56,.64,1);
+}
+.prod-card-wrap:hover .prod-card{transform:rotateY(180deg);}
+.prod-front,.prod-back{
+  position:absolute;inset:0;
+  border-radius:8px;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  padding:28px;
+  display:flex;flex-direction:column;
+}
+.prod-front{
+  background:rgba(6,12,22,0.95);
+  border:1px solid rgba(0,191,255,0.12);
+}
+.prod-back{
+  background:rgba(4,10,20,0.98);
+  transform:rotateY(180deg);
+  justify-content:space-between;
+}
+.prod-icon{font-size:32px;margin-bottom:16px;}
+.prod-badge{
+  font-family:'Rajdhani',sans-serif;font-size:10px;font-weight:600;
+  letter-spacing:0.15em;text-transform:uppercase;
+  padding:3px 10px;border-radius:3px;
+  margin-bottom:12px;align-self:flex-start;
+}
+.prod-title{
+  font-family:'Orbitron',sans-serif;font-size:16px;font-weight:700;
+  margin-bottom:8px;
+}
+.prod-desc{font-size:13px;color:var(--t2);line-height:1.5;flex:1;}
+.prod-rate{
+  font-family:'Orbitron',sans-serif;font-size:20px;font-weight:700;
+  margin-top:12px;
+}
+.prod-hint{
+  font-family:'Rajdhani',sans-serif;font-size:11px;
+  color:var(--dim);letter-spacing:0.1em;
+  margin-top:8px;text-transform:uppercase;
+}
+.prod-back-title{
+  font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:600;
+  letter-spacing:0.15em;text-transform:uppercase;
+  margin-bottom:16px;
+}
+.prod-features{list-style:none;flex:1;}
+.prod-features li{
+  font-size:13px;color:var(--t2);
+  padding:6px 0;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+  display:flex;align-items:flex-start;gap:8px;
+}
+.prod-features li::before{content:'✓';font-weight:700;flex-shrink:0;}
+.prod-apply{
+  font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:700;
+  letter-spacing:0.1em;text-transform:uppercase;
+  color:#fff;
+  border:none;cursor:none;
+  padding:10px 20px;border-radius:4px;
+  margin-top:16px;align-self:flex-start;
+  transition:box-shadow .2s;
+}
+
+/* p-orange */
+.p-orange .prod-front{border-color:rgba(255,96,0,0.2);}
+.p-orange .prod-back{border:1px solid rgba(255,96,0,0.2);}
+.p-orange .prod-badge{background:rgba(255,96,0,0.1);border:1px solid rgba(255,96,0,0.25);color:var(--orange);}
+.p-orange .prod-title{color:var(--orange);}
+.p-orange .prod-rate{color:var(--orange);}
+.p-orange .prod-back-title{color:var(--orange);}
+.p-orange .prod-features li::before{color:var(--orange);}
+.p-orange .prod-apply{background:linear-gradient(135deg,var(--orange),var(--orange2));box-shadow:0 0 20px rgba(255,96,0,0.3);}
+.p-orange .prod-apply:hover{box-shadow:0 0 35px rgba(255,96,0,0.5);}
+
+.p-sky .prod-front{border-color:rgba(0,191,255,0.2);}
+.p-sky .prod-back{border:1px solid rgba(0,191,255,0.2);}
+.p-sky .prod-badge{background:rgba(0,191,255,0.08);border:1px solid rgba(0,191,255,0.25);color:var(--sky);}
+.p-sky .prod-title{color:var(--sky);}
+.p-sky .prod-rate{color:var(--sky);}
+.p-sky .prod-back-title{color:var(--sky);}
+.p-sky .prod-features li::before{color:var(--sky);}
+.p-sky .prod-apply{background:linear-gradient(135deg,var(--sky),#0090CC);box-shadow:0 0 20px rgba(0,191,255,0.3);}
+.p-sky .prod-apply:hover{box-shadow:0 0 35px rgba(0,191,255,0.5);}
+
+.p-gold .prod-front{border-color:rgba(255,179,0,0.2);}
+.p-gold .prod-back{border:1px solid rgba(255,179,0,0.2);}
+.p-gold .prod-badge{background:rgba(255,179,0,0.08);border:1px solid rgba(255,179,0,0.25);color:var(--gold);}
+.p-gold .prod-title{color:var(--gold);}
+.p-gold .prod-rate{color:var(--gold);}
+.p-gold .prod-back-title{color:var(--gold);}
+.p-gold .prod-features li::before{color:var(--gold);}
+.p-gold .prod-apply{background:linear-gradient(135deg,var(--gold),#E09000);box-shadow:0 0 20px rgba(255,179,0,0.3);}
+
+.p-sea .prod-front{border-color:rgba(0,201,167,0.2);}
+.p-sea .prod-back{border:1px solid rgba(0,201,167,0.2);}
+.p-sea .prod-badge{background:rgba(0,201,167,0.08);border:1px solid rgba(0,201,167,0.25);color:var(--sea);}
+.p-sea .prod-title{color:var(--sea);}
+.p-sea .prod-rate{color:var(--sea);}
+.p-sea .prod-back-title{color:var(--sea);}
+.p-sea .prod-features li::before{color:var(--sea);}
+.p-sea .prod-apply{background:linear-gradient(135deg,var(--sea),#00A087);box-shadow:0 0 20px rgba(0,201,167,0.3);}
+
+.p-purple .prod-front{border-color:rgba(192,132,252,0.2);}
+.p-purple .prod-back{border:1px solid rgba(192,132,252,0.2);}
+.p-purple .prod-badge{background:rgba(192,132,252,0.08);border:1px solid rgba(192,132,252,0.25);color:var(--purple);}
+.p-purple .prod-title{color:var(--purple);}
+.p-purple .prod-rate{color:var(--purple);}
+.p-purple .prod-back-title{color:var(--purple);}
+.p-purple .prod-features li::before{color:var(--purple);}
+.p-purple .prod-apply{background:linear-gradient(135deg,var(--purple),#9C40F0);box-shadow:0 0 20px rgba(192,132,252,0.3);}
+
+.p-red .prod-front{border-color:rgba(255,68,68,0.2);}
+.p-red .prod-back{border:1px solid rgba(255,68,68,0.2);}
+.p-red .prod-badge{background:rgba(255,68,68,0.08);border:1px solid rgba(255,68,68,0.25);color:var(--red);}
+.p-red .prod-title{color:var(--red);}
+.p-red .prod-rate{color:var(--red);}
+.p-red .prod-back-title{color:var(--red);}
+.p-red .prod-features li::before{color:var(--red);}
+.p-red .prod-apply{background:linear-gradient(135deg,var(--red),#CC2222);box-shadow:0 0 20px rgba(255,68,68,0.3);}
+
+/* PARTNER */
+#partner{background:var(--s1);}
+.partner-carousel-wrap{
+  position:relative;margin-top:48px;
+  overflow:hidden;
+  cursor:grab;
+}
+.partner-carousel-wrap:active{cursor:grabbing;}
+.partner-carousel{
+  display:flex;gap:20px;
+  padding:10px 5vw 30px;
+  overflow-x:scroll;
+  scroll-behavior:smooth;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.partner-carousel::-webkit-scrollbar{display:none;}
+.pc-card-wrap{
+  flex:0 0 220px;height:240px;
+  perspective:900px;cursor:none;
+}
+.pc-card{
+  width:100%;height:100%;
+  transform-style:preserve-3d;
+  transition:transform .7s cubic-bezier(.34,1.56,.64,1);
+}
+.pc-card-wrap:hover .pc-card{transform:rotateY(180deg);}
+.pc-front,.pc-back{
+  position:absolute;inset:0;
+  border-radius:8px;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  padding:24px 20px;
+  display:flex;flex-direction:column;
+  background:rgba(6,14,28,0.95);
+  border:1px solid var(--border);
+}
+.pc-back{
+  transform:rotateY(180deg);
+  background:rgba(4,10,22,0.98);
+  border-color:rgba(255,179,0,0.2);
+}
+.pc-icon{font-size:28px;margin-bottom:14px;}
+.pc-title{
+  font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;
+  color:var(--gold);margin-bottom:8px;line-height:1.3;
+}
+.pc-desc{font-size:12px;color:var(--t2);line-height:1.5;flex:1;}
+.pc-hint{
+  font-family:'Rajdhani',sans-serif;font-size:10px;letter-spacing:0.12em;
+  color:var(--dim);text-transform:uppercase;margin-top:10px;
+}
+.pc-back-title{
+  font-family:'Rajdhani',sans-serif;font-size:10px;font-weight:600;
+  letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;
+  margin-bottom:12px;
+}
+.pc-feats{list-style:none;}
+.pc-feats li{
+  font-size:11px;color:var(--t2);
+  padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.04);
+  display:flex;gap:6px;align-items:flex-start;
+}
+.pc-feats li::before{content:'⚡';flex-shrink:0;}
+.carousel-hint{
+  text-align:center;
+  font-family:'Rajdhani',sans-serif;font-size:11px;letter-spacing:0.2em;
+  color:var(--dim);text-transform:uppercase;margin-top:8px;
+}
+
+/* PIPELINE */
+#pipeline{background:var(--bg);}
+.pipe-carousel-wrap{margin-top:48px;overflow:hidden;cursor:grab;}
+.pipe-carousel-wrap:active{cursor:grabbing;}
+.pipe-carousel{
+  display:flex;gap:20px;
+  padding:10px 5vw 30px;
+  overflow-x:scroll;
+  scroll-behavior:smooth;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.pipe-carousel::-webkit-scrollbar{display:none;}
+.pp-card-wrap{flex:0 0 260px;height:320px;perspective:900px;cursor:none;}
+.pp-card{
+  width:100%;height:100%;
+  transform-style:preserve-3d;
+  transition:transform .7s cubic-bezier(.34,1.56,.64,1);
+}
+.pp-card-wrap:hover .pp-card{transform:rotateY(180deg);}
+.pp-front,.pp-back{
+  position:absolute;inset:0;
+  border-radius:8px;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  padding:24px;
+  display:flex;flex-direction:column;
+  background:rgba(6,12,22,0.95);
+  border:1px solid var(--border);
+}
+.pp-back{
+  transform:rotateY(180deg);
+  background:rgba(4,10,20,0.98);
+}
+.pp-stage-icon{font-size:28px;margin-bottom:8px;}
+.pp-bank{
+  font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;
+  margin-bottom:4px;
+}
+.pp-amount{font-size:20px;font-weight:700;font-family:'Orbitron',sans-serif;margin-bottom:4px;}
+.pp-rate{font-size:13px;color:var(--t2);margin-bottom:12px;}
+.pp-status{
+  font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:600;
+  letter-spacing:0.12em;text-transform:uppercase;
+  padding:5px 12px;border-radius:3px;
+  align-self:flex-start;margin-bottom:auto;
+}
+.pp-hint{
+  font-family:'Rajdhani',sans-serif;font-size:10px;letter-spacing:0.12em;
+  color:var(--dim);text-transform:uppercase;margin-top:12px;
+}
+.pp-back-title{
+  font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:600;
+  letter-spacing:0.2em;text-transform:uppercase;
+  margin-bottom:14px;
+}
+.pp-details{list-style:none;flex:1;}
+.pp-details li{
+  font-size:12px;color:var(--t2);
+  padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.04);
+  display:flex;gap:6px;align-items:flex-start;
+}
+.pp-details li::before{content:'→';flex-shrink:0;}
+.pp-soft{
+  font-family:'Rajdhani',sans-serif;font-size:10px;
+  letter-spacing:0.1em;color:var(--sea);
+  margin-top:12px;
+  background:rgba(0,201,167,0.06);
+  border:1px solid rgba(0,201,167,0.15);
+  padding:6px 10px;border-radius:3px;
+}
+
+/* APPLY */
+#apply{background:var(--s1);}
+.apply-inner{
+  display:grid;grid-template-columns:1fr 380px;
+  gap:40px;align-items:start;
+  margin-top:48px;
+}
+.apply-steps{display:flex;gap:0;margin-bottom:32px;}
+.apply-step{
+  flex:1;display:flex;align-items:center;
+  font-family:'Rajdhani',sans-serif;font-size:11px;
+  font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--dim);
+}
+.apply-step .num{
+  width:28px;height:28px;
+  border-radius:50%;
+  border:1px solid var(--dim);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;
+  margin-right:8px;flex-shrink:0;
+  transition:all .3s;
+}
+.apply-step.active .num{
+  border-color:var(--sea);
+  background:rgba(0,201,167,0.1);
+  color:var(--sea);
+}
+.apply-step.active{color:var(--sea);}
+.apply-step-line{flex:1;height:1px;background:var(--dim);margin:0 8px;}
+.apply-step.active .apply-step-line,.apply-step.done .apply-step-line{background:var(--sea);}
+.step-form{display:none;}
+.step-form.active{display:block;}
+.form-label{
+  font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:600;
+  letter-spacing:0.15em;color:var(--sky);text-transform:uppercase;
+  margin-bottom:8px;display:block;
+}
+.form-input{
+  width:100%;background:rgba(0,191,255,0.04);
+  border:1px solid rgba(0,191,255,0.15);
+  border-radius:4px;padding:12px 16px;
+  color:var(--t);font-family:'Exo 2',sans-serif;font-size:14px;
+  outline:none;cursor:none;
+  transition:border-color .2s;
+  margin-bottom:18px;
+}
+.form-input:focus{border-color:rgba(0,191,255,0.4);}
+.form-input::placeholder{color:var(--dim);}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.product-chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;}
+.chip{
+  font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:600;
+  letter-spacing:0.08em;text-transform:uppercase;
+  padding:8px 16px;border-radius:4px;
+  background:rgba(0,191,255,0.06);
+  border:1px solid rgba(0,191,255,0.15);
+  color:var(--t2);cursor:none;
+  transition:all .2s;
+}
+.chip.selected,.chip:hover{
+  background:rgba(0,201,167,0.1);
+  border-color:rgba(0,201,167,0.4);
+  color:var(--sea);
+}
+.form-select{
+  width:100%;background:rgba(0,191,255,0.04);
+  border:1px solid rgba(0,191,255,0.15);
+  border-radius:4px;padding:12px 16px;
+  color:var(--t);font-family:'Exo 2',sans-serif;font-size:14px;
+  outline:none;cursor:none;margin-bottom:18px;
+}
+.form-select option{background:#060e1c;}
+.otp-boxes{display:flex;gap:12px;margin-bottom:18px;}
+.otp-box{
+  width:56px;height:56px;text-align:center;
+  background:rgba(0,191,255,0.04);
+  border:1px solid rgba(0,191,255,0.2);
+  border-radius:4px;
+  color:var(--t);font-family:'Orbitron',sans-serif;font-size:20px;font-weight:700;
+  outline:none;cursor:none;
+  transition:border-color .2s;
+}
+.otp-box:focus{border-color:var(--sea);}
+.btn-sea{
+  font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;
+  letter-spacing:0.1em;text-transform:uppercase;
+  background:linear-gradient(135deg,var(--sea),#009A80);
+  color:#fff;border:none;cursor:none;
+  padding:14px 32px;border-radius:4px;
+  box-shadow:0 0 20px rgba(0,201,167,0.3);
+  transition:all .25s;
+}
+.btn-sea:hover{box-shadow:0 0 35px rgba(0,201,167,0.5);transform:translateY(-2px);}
+.soft-note{
+  font-family:'Rajdhani',sans-serif;font-size:11px;letter-spacing:0.08em;
+  color:var(--sea);margin-top:16px;
+  display:flex;align-items:center;gap:6px;
+}
+.soft-note::before{content:'🛡';font-size:13px;}
+
+/* Apply right panel */
+.apply-panel{
+  background:rgba(6,14,28,0.9);
+  border:1px solid var(--border);
+  border-radius:8px;padding:28px;
+  position:sticky;top:80px;
+}
+.panel-h{
+  font-family:'Orbitron',sans-serif;font-size:14px;font-weight:700;
+  color:var(--sky);margin-bottom:20px;
+}
+.slider-val{
+  font-family:'Orbitron',sans-serif;font-size:32px;font-weight:900;
+  color:var(--sea);margin-bottom:4px;
+}
+.slider-word{font-family:'Rajdhani',sans-serif;font-size:13px;color:var(--t2);letter-spacing:0.05em;margin-bottom:16px;}
+.range-input{
+  -webkit-appearance:none;appearance:none;
+  width:100%;height:4px;
+  background:linear-gradient(90deg,var(--sea) var(--pct,40%),rgba(0,201,167,0.15) var(--pct,40%));
+  border-radius:2px;outline:none;cursor:none;margin-bottom:24px;
+}
+.range-input::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;
+  width:18px;height:18px;border-radius:50%;
+  background:var(--sea);cursor:none;
+  box-shadow:0 0 12px rgba(0,201,167,0.5);
+}
+.offers-list{margin-top:16px;}
+.offer-item{
+  background:rgba(0,201,167,0.04);
+  border:1px solid rgba(0,201,167,0.15);
+  border-radius:6px;
+  padding:14px;margin-bottom:10px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.offer-bank{
+  font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;
+  color:var(--t);
+}
+.offer-rate{font-family:'Orbitron',sans-serif;font-size:14px;font-weight:700;color:var(--sea);}
+
+/* BRE */
+#bre{background:linear-gradient(135deg,var(--bg) 0%,rgba(8,0,22,0.9) 50%,var(--bg) 100%);}
+.bre-inner{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:60px;align-items:center;
+  margin-top:48px;
+}
+.bre-left{position:relative;}
+.cibil-card-wrap{
+  width:300px;height:280px;perspective:1000px;cursor:none;margin:0 auto;
+}
+.cibil-card{
+  width:100%;height:100%;
+  transform-style:preserve-3d;
+  transition:transform .9s cubic-bezier(.34,1.56,.64,1);
+}
+.cibil-card-wrap:hover .cibil-card{transform:rotateY(180deg);}
+.cibil-front,.cibil-back{
+  position:absolute;inset:0;
+  border-radius:12px;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  padding:28px;
+  display:flex;flex-direction:column;
+  align-items:center;
+  background:rgba(4,8,18,0.98);
+}
+.cibil-front{border:1px solid rgba(192,132,252,0.3);}
+.cibil-back{
+  transform:rotateY(180deg);
+  border:1px solid rgba(192,132,252,0.3);
+  align-items:flex-start;
+}
+.cibil-hint{
+  font-family:'Rajdhani',sans-serif;font-size:10px;letter-spacing:0.2em;
+  color:var(--purple);text-transform:uppercase;text-align:center;margin-bottom:12px;
+}
+.cibil-score{
+  font-family:'Orbitron',sans-serif;font-size:52px;font-weight:900;
+  color:var(--purple);
+  text-shadow:0 0 30px rgba(192,132,252,0.4);
+}
+.cibil-label{
+  font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:600;
+  letter-spacing:0.15em;color:var(--t2);text-transform:uppercase;margin-top:4px;
+}
+.cibil-soft{
+  font-family:'Rajdhani',sans-serif;font-size:10px;letter-spacing:0.12em;
+  color:var(--sea);margin-top:12px;
+  background:rgba(0,201,167,0.06);border:1px solid rgba(0,201,167,0.15);
+  padding:5px 12px;border-radius:3px;text-transform:uppercase;
+}
+.cibil-back-title{
+  font-family:'Orbitron',sans-serif;font-size:12px;font-weight:700;
+  color:var(--purple);margin-bottom:16px;
+}
+.score-factor{margin-bottom:14px;width:100%;}
+.sf-label{
+  font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:600;
+  letter-spacing:0.1em;text-transform:uppercase;
+  margin-bottom:5px;display:flex;justify-content:space-between;
+  color:var(--t2);
+}
+.sf-bar{height:4px;background:rgba(255,255,255,0.08);border-radius:2px;}
+.sf-fill{height:100%;border-radius:2px;transition:width .5s;}
+.bre-floats{position:relative;}
+.bre-float{
+  background:rgba(6,14,28,0.95);
+  border:1px solid var(--border);
+  border-radius:8px;padding:16px 20px;
+  margin-bottom:20px;
+}
+.bre-float .f-title{
+  font-family:'Rajdhani',sans-serif;font-size:10px;font-weight:600;
+  letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--sea);margin-bottom:8px;
+}
+.bre-float .f-val{
+  font-family:'Orbitron',sans-serif;font-size:20px;font-weight:700;
+  color:var(--t);
+}
+.bre-float .f-sub{font-size:12px;color:var(--t2);margin-top:2px;}
+
+/* HOW IT WORKS */
+#how{background:var(--s1);}
+.how-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:24px;margin-top:48px;
+}
+.how-card{
+  background:rgba(6,12,22,0.9);
+  border:1px solid var(--border);
+  border-radius:8px;padding:28px 20px;
+  text-align:center;
+  position:relative;
+}
+.how-card::before{
+  content:'';position:absolute;
+  top:-1px;left:20px;right:20px;height:2px;
+  background:linear-gradient(90deg,var(--sky),var(--sea));
+  border-radius:1px;
+}
+.how-num{
+  position:relative;
+  width:52px;height:52px;
+  border-radius:50%;
+  border:1px solid rgba(0,191,255,0.3);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 16px;
+  font-family:'Orbitron',sans-serif;font-size:16px;font-weight:700;
+  color:var(--sky);
+}
+.how-num::before{
+  content:'';position:absolute;inset:-4px;
+  border-radius:50%;
+  border:1px solid rgba(0,191,255,0.1);
+  animation:ringPulse 2s ease-in-out infinite;
+}
+.how-icon{font-size:24px;margin-bottom:14px;}
+.how-title{
+  font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;
+  color:var(--t);margin-bottom:8px;
+}
+.how-desc{font-size:12px;color:var(--t2);line-height:1.6;}
+
+/* STATS */
+#stats{background:var(--bg);text-align:center;}
+.stats-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:24px;margin-top:48px;
+}
+.stat-card{
+  background:rgba(6,12,22,0.9);
+  border:1px solid var(--border);
+  border-radius:8px;padding:32px 20px;
+}
+.stat-num{
+  font-family:'Orbitron',sans-serif;
+  font-size:clamp(32px,4vw,52px);
+  font-weight:900;color:var(--orange);
+  text-shadow:0 0 30px rgba(255,96,0,0.3);
+  margin-bottom:8px;
+}
+.stat-label{
+  font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:600;
+  letter-spacing:0.1em;text-transform:uppercase;color:var(--t2);
+}
+
+/* CTA */
+#cta{
+  background:linear-gradient(135deg,rgba(255,96,0,0.05) 0%,rgba(0,191,255,0.05) 100%);
+  text-align:center;padding:100px 5vw;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+#cta .section-h{font-size:clamp(32px,5vw,60px);margin-bottom:16px;}
+#cta p{font-size:18px;color:var(--t2);max-width:600px;margin:0 auto 40px;}
+
+/* FOOTER */
+footer{background:var(--s1);padding:60px 5vw 30px;border-top:1px solid var(--border);}
+.footer-grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:40px;margin-bottom:48px;
+}
+.footer-brand{
+  font-family:'Orbitron',sans-serif;font-size:24px;font-weight:900;
+  color:var(--orange);margin-bottom:12px;
+}
+.footer-brand span{color:var(--sky);}
+.footer-tagline{font-size:13px;color:var(--t2);line-height:1.6;max-width:280px;}
+.footer-col h4{
+  font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:600;
+  letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--sky);margin-bottom:16px;
+}
+.footer-col ul{list-style:none;}
+.footer-col ul li{margin-bottom:10px;}
+.footer-col ul a{
+  font-size:13px;color:var(--t2);text-decoration:none;
+  transition:color .2s;
+}
+.footer-col ul a:hover{color:var(--t);}
+.footer-bottom{
+  border-top:1px solid var(--border);padding-top:20px;
+  display:flex;justify-content:space-between;align-items:center;
+  font-family:'Rajdhani',sans-serif;font-size:11px;
+  letter-spacing:0.08em;color:var(--dim);text-transform:uppercase;
+}
+
+/* REVEAL ANIMATIONS */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease;}
+.rv2{opacity:0;transform:translateX(-40px);transition:opacity .7s ease,transform .7s ease;}
+.rv3{opacity:0;transform:translateX(40px);transition:opacity .7s ease,transform .7s ease;}
+.rv.vis,.rv2.vis,.rv3.vis{opacity:1;transform:translate(0);}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .hero-inner{grid-template-columns:1fr;text-align:center;}
+  .orbit-scene{margin:0 auto;}
+  .hero-kicker{justify-content:center;}
+  .hero-p,.hero-badges,.hero-btns{margin-left:auto;margin-right:auto;justify-content:center;}
+  .apply-inner{grid-template-columns:1fr;}
+  .bre-inner{grid-template-columns:1fr;}
+}
+@media(max-width:768px){
+  .products-grid{grid-template-columns:1fr;}
+  .how-grid{grid-template-columns:repeat(2,1fr);}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:repeat(2,1fr);}
+  nav .nav-links{display:none;}
+  .orbit-scene{width:280px;height:280px;}
+  .orbit-e{font-size:80px;}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="csr" id="csr"></div>
+<div class="csr-ring" id="csrRing"></div>
+<div class="csr-ring2" id="csrRing2"></div>
+
+<!-- PRELOADER -->
+<div id="pre">
+  <div class="pre-scene" id="preScene">
+    <div class="pre-e">E</div>
+    <div class="pre-orbit" id="preOrbit">
+      <!-- icons injected by JS -->
+    </div>
+  </div>
+  <div class="pre-bar-wrap"><div class="pre-bar"></div></div>
+  <div class="pre-status" id="preStatus">INITIALIZING CYBERTRON SYSTEMS…</div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">e<span>FUNDZZ</span></div>
+  <ul class="nav-links">
+    <li><a href="#banks">Banks</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#apply">Apply</a></li>
+    <li><a href="#partner">Partners</a></li>
+  </ul>
+  <button class="nav-cta">Check Eligibility</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-stars" id="heroStars"></div>
+  <div class="hero-inner">
+    <div class="hero-text rv2">
+      <div class="hero-kicker">// Next-Gen Loan Intelligence</div>
+      <h1 class="hero-h1">
+        <span class="line1">INSTANT LOANS</span><br>
+        <span class="line2">REAL OFFERS</span><br>
+        <span class="line3">ZERO HARD PULL</span>
+      </h1>
+      <p class="hero-p">Compare 120+ banks in 60 seconds. Our BRE engine matches your exact profile — no CIBIL impact, zero cost, guaranteed.</p>
+      <div class="hero-btns">
+        <button class="btn-primary">Check My Offers →</button>
+        <button class="btn-secondary">How It Works</button>
+      </div>
+      <div class="hero-badges">
+        <div class="badge">🏛 RBI Regulated</div>
+        <div class="badge">🔒 256-bit SSL</div>
+        <div class="badge">🛡 Soft Pull Only</div>
+        <div class="badge">⚡ 60s Eligibility</div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:center;">
+      <div class="orbit-scene rv3">
+        <div class="orbit-ring1"></div>
+        <div class="orbit-ring2"></div>
+        <div class="orbit-ring3"></div>
+        <div class="orbit-e">E</div>
+        <div class="orbit-icons-wrap" id="heroOrbit"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track" id="ticker"></div>
+</div>
+
+<!-- BANKS -->
+<section id="banks">
+  <div class="banks-header rv">
+    <div class="section-tag">// Network</div>
+    <h2 class="section-h">120+ BANK PARTNERS</h2>
+    <p class="section-sub">One platform. Every major lender in India. Move your cursor to reveal partners.</p>
+  </div>
+  <div class="bank-cylinder-wrap" id="cylWrap">
+    <div class="bank-cylinder" id="bankCyl"></div>
+    <div class="cyl-hint">✦ Move cursor over partners to reveal</div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="rv">
+    <div class="section-tag">// Loan Products</div>
+    <h2 class="section-h">FIND YOUR PERFECT LOAN</h2>
+    <p class="section-sub">Six specialized products. Hover each card to reveal features powered by our BRE engine.</p>
+  </div>
+  <div class="products-grid">
+    <div class="prod-card-wrap p-orange rv">
+      <div class="prod-card">
+        <div class="prod-front">
+          <div class="prod-icon">💰</div>
+          <div class="prod-badge">⭐ Most Popular</div>
+          <div class="prod-title">Personal Loan</div>
+          <div class="prod-desc">Instant disbursal for any purpose. Zero collateral. AI-matched across 34+ lenders.</div>
+          <div class="prod-rate">8.5% p.a.</div>
+          <div class="prod-hint">Hover for features ↻</div>
+        </div>
+        <div class="prod-back">
+          <div class="prod-back-title">✦ Why Personal Loan?</div>
+          <ul class="prod-features">
+            <li>Instant disbursal, same-day credit</li>
+            <li>Zero docs for 7–10 top lenders</li>
+            <li>Soft pull — CIBIL score untouched</li>
+            <li>₹10K–₹50L range</li>
+          </ul>
+          <button class="prod-apply">Apply Now →</button>
+        </div>
+      </div>
+    </div>
+    <div class="prod-card-wrap p-sky rv">
+      <div class="prod-card">
+        <div class="prod-front">
+          <div class="prod-icon">💳</div>
+          <div class="prod-badge">🎁 Best Rewards</div>
+          <div class="prod-title">Credit Card</div>
+          <div class="prod-desc">Top cashback & reward cards matched to your spending profile. Zero joining fee options.</div>
+          <div class="prod-rate">3% Cashback</div>
+          <div class="prod-hint">Hover for features ↻</div>
+        </div>
+        <div class="prod-back">
+          <div class="prod-back-title">✦ Why Credit Card?</div>
+          <ul class="prod-features">
+            <li>3% cashback on top spends</li>
+            <li>Zero joining fee options</li>
+            <li>1.5× reward point multiplier</li>
+            <li>Soft pull — no score impact</li>
+          </ul>
+          <button class="prod-apply">Apply Now →</button>
+        </div>
+      </div>
+    </div>
+    <div class="prod-card-wrap p-gold rv">
+      <div class="prod-card">
+        <div class="prod-front">
+          <div class="prod-icon">🏭</div>
+          <div class="prod-badge">🚀 Fast Track</div>
+          <div class="prod-title">Business Loan</div>
+          <div class="prod-desc">SME & startup financing. ₹5L–₹50L with minimal documentation and fast sanction.</div>
+          <div class="prod-rate">12% p.a.</div>
+          <div class="prod-hint">Hover for features ↻</div>
+        </div>
+        <div class="prod-back">
+          <div class="prod-back-title">✦ Why Business Loan?</div>
+          <ul class="prod-features">
+            <li>₹5L–₹50L SME & startup</li>
+            <li>Minimal docs, bank statement only</li>
+            <li>48hr sanction guarantee</li>
+            <li>60-month EMI flexibility</li>
+          </ul>
+          <button class="prod-apply">Apply Now →</button>
+        </div>
+      </div>
+    </div>
+    <div class="prod-card-wrap p-sea rv">
+      <div class="prod-card">
+        <div class="prod-front">
+          <div class="prod-icon">🎓</div>
+          <div class="prod-badge">📚 Study Smart</div>
+          <div class="prod-title">Education Loan</div>
+          <div class="prod-desc">Fund your future — covers tuition, living, travel. Moratorium period included.</div>
+          <div class="prod-rate">9.5% p.a.</div>
+          <div class="prod-hint">Hover for features ↻</div>
+        </div>
+        <div class="prod-back">
+          <div class="prod-back-title">✦ Why Education Loan?</div>
+          <ul class="prod-features">
+            <li>Covers all costs including travel</li>
+            <li>Moratorium until course completion</li>
+            <li>No collateral up to ₹7.5L</li>
+            <li>15-year repayment window</li>
+          </ul>
+          <button class="prod-apply">Apply Now →</button>
+        </div>
+      </div>
+    </div>
+    <div class="prod-card-wrap p-purple rv">
+      <div class="prod-card">
+        <div class="prod-front">
+          <div class="prod-icon">📊</div>
+          <div class="prod-badge">💡 Smart Borrow</div>
+          <div class="prod-title">Loan Against MF</div>
+          <div class="prod-desc">Don't redeem your investments. Borrow against mutual funds at ultra-low rates.</div>
+          <div class="prod-rate">10.5% p.a.</div>
+          <div class="prod-hint">Hover for features ↻</div>
+        </div>
+        <div class="prod-back">
+          <div class="prod-back-title">✦ Why Loan vs MF?</div>
+          <ul class="prod-features">
+            <li>Don't redeem — keep compounding</li>
+            <li>Borrow up to 80% portfolio value</li>
+            <li>Instant approval on pledging</li>
+            <li>Pay interest only — no EMI</li>
+          </ul>
+          <button class="prod-apply">Apply Now →</button>
+        </div>
+      </div>
+    </div>
+    <div class="prod-card-wrap p-red rv">
+      <div class="prod-card">
+        <div class="prod-front">
+          <div class="prod-icon">🏠</div>
+          <div class="prod-badge">🏡 Dream Home</div>
+          <div class="prod-title">Home Loan</div>
+          <div class="prod-desc">₹10L–₹10Cr for purchase, construction, or renovation. 30-year tenures available.</div>
+          <div class="prod-rate">8.35% p.a.</div>
+          <div class="prod-hint">Hover for features ↻</div>
+        </div>
+        <div class="prod-back">
+          <div class="prod-back-title">✦ Why Home Loan?</div>
+          <ul class="prod-features">
+            <li>₹10L–₹10Cr flexible range</li>
+            <li>30-year max tenure</li>
+            <li>20+ partner banks & NBFCs</li>
+            <li>Doorstep document collection</li>
+          </ul>
+          <button class="prod-apply">Apply Now →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY -->
+<section id="apply">
+  <div class="rv">
+    <div class="section-tag">// Apply Now</div>
+    <h2 class="section-h">GET YOUR OFFERS IN 60 SECONDS</h2>
+    <p class="section-sub">Four steps. Soft pull only. Zero CIBIL impact. Real offers from 120+ banks.</p>
+  </div>
+  <div class="apply-inner">
+    <div class="apply-left">
+      <div class="apply-steps" id="applySteps">
+        <div class="apply-step active" data-step="1">
+          <div class="num">1</div>Product
+          <div class="apply-step-line"></div>
+        </div>
+        <div class="apply-step" data-step="2">
+          <div class="num">2</div>Verify
+          <div class="apply-step-line"></div>
+        </div>
+        <div class="apply-step" data-step="3">
+          <div class="num">3</div>Profile
+          <div class="apply-step-line"></div>
+        </div>
+        <div class="apply-step" data-step="4">
+          <div class="num">4</div>Offers
+        </div>
+      </div>
+
+      <!-- STEP 1 -->
+      <div class="step-form active" id="sf1">
+        <label class="form-label">Select Product</label>
+        <div class="product-chips">
+          <div class="chip selected">Personal Loan</div>
+          <div class="chip">Credit Card</div>
+          <div class="chip">Business Loan</div>
+          <div class="chip">Education Loan</div>
+          <div class="chip">Loan vs MF</div>
+          <div class="chip">Home Loan</div>
+        </div>
+        <div class="form-grid">
+          <div>
+            <label class="form-label">Loan Amount</label>
+            <input type="text" class="form-input" placeholder="₹ Enter amount"/>
+          </div>
+          <div>
+            <label class="form-label">Purpose</label>
+            <select class="form-select">
+              <option>Select purpose</option>
+              <option>Medical Emergency</option>
+              <option>Travel</option>
+              <option>Education</option>
+              <option>Home Renovation</option>
+              <option>Wedding</option>
+              <option>Debt Consolidation</option>
+            </select>
+          </div>
+        </div>
+        <label class="form-label">Preferred Tenure</label>
+        <select class="form-select">
+          <option>12 months</option>
+          <option>24 months</option>
+          <option>36 months</option>
+          <option selected>48 months</option>
+          <option>60 months</option>
+        </select>
+        <button class="btn-sea" onclick="goStep(2)">Continue →</button>
+        <div class="soft-note">Soft pull only — zero CIBIL score impact, guaranteed</div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step-form" id="sf2">
+        <label class="form-label">Mobile Number</label>
+        <input type="tel" class="form-input" placeholder="+91 Enter mobile number"/>
+        <button class="btn-sea" onclick="sendOTP()">Send OTP →</button>
+        <div id="otpSection" style="display:none;margin-top:20px;">
+          <label class="form-label">Enter OTP</label>
+          <div class="otp-boxes">
+            <input class="otp-box" maxlength="1" type="text"/>
+            <input class="otp-box" maxlength="1" type="text"/>
+            <input class="otp-box" maxlength="1" type="text"/>
+            <input class="otp-box" maxlength="1" type="text"/>
+          </div>
+          <button class="btn-sea" onclick="goStep(3)">Verify OTP →</button>
+        </div>
+        <div class="soft-note">Your number is used only for verification — not sold</div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step-form" id="sf3">
+        <div class="form-grid">
+          <div>
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-input" placeholder="As on PAN"/>
+          </div>
+          <div>
+            <label class="form-label">PAN Number</label>
+            <input type="text" class="form-input" placeholder="ABCDE1234F"/>
+          </div>
+          <div>
+            <label class="form-label">Date of Birth</label>
+            <input type="date" class="form-input"/>
+          </div>
+          <div>
+            <label class="form-label">Gender</label>
+            <select class="form-select">
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label">Employment Type</label>
+            <select class="form-select">
+              <option>Salaried</option>
+              <option>Self-Employed</option>
+              <option>Business Owner</option>
+              <option>Freelancer</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label">Monthly Income</label>
+            <input type="text" class="form-input" placeholder="₹ Net take-home"/>
+          </div>
+          <div>
+            <label class="form-label">Pincode</label>
+            <input type="text" class="form-input" placeholder="Enter pincode"/>
+          </div>
+          <div>
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" placeholder="your@email.com"/>
+          </div>
+        </div>
+        <button class="btn-sea" onclick="goStep(4)">Check My Offers →</button>
+        <div class="soft-note">BRE scan takes 60 seconds — no hard enquiry ever</div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="step-form" id="sf4">
+        <div style="text-align:center;padding:40px 0;" id="breAnim">
+          <div style="font-size:48px;margin-bottom:16px;">🧠</div>
+          <div style="font-family:'Orbitron',sans-serif;font-size:16px;font-weight:700;color:var(--sea);margin-bottom:8px;">SCANNING 120+ BANKS…</div>
+          <div style="font-size:13px;color:var(--t2);" id="breMsg">Running BRE engine…</div>
+          <div style="margin:20px auto;width:200px;height:2px;background:rgba(0,201,167,0.1);border-radius:2px;">
+            <div id="breBar" style="width:0;height:100%;background:linear-gradient(90deg,var(--sea),var(--sky));border-radius:2px;transition:width .3s;"></div>
+          </div>
+        </div>
+        <div id="offersResult" style="display:none;">
+          <div style="font-family:'Orbitron',sans-serif;font-size:16px;font-weight:700;color:var(--sea);margin-bottom:20px;">🎉 34 BANKS MATCHED!</div>
+          <div class="offers-list">
+            <div class="offer-item">
+              <div><div class="offer-bank">INCRED</div><div style="font-size:11px;color:var(--t2);">₹3.5L · 36 months</div></div>
+              <div class="offer-rate">10.5%</div>
+            </div>
+            <div class="offer-item">
+              <div><div class="offer-bank">CREDITSEA</div><div style="font-size:11px;color:var(--t2);">₹4.0L · 48 months</div></div>
+              <div class="offer-rate">11.0%</div>
+            </div>
+            <div class="offer-item">
+              <div><div class="offer-bank">IDFC FIRST</div><div style="font-size:11px;color:var(--t2);">₹5.0L · 60 months</div></div>
+              <div class="offer-rate">11.5%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="apply-panel rv3">
+      <div class="panel-h">Loan Calculator</div>
+      <div class="slider-val" id="sliderVal">₹5,00,000</div>
+      <div class="slider-word" id="sliderWord">Five Lakh</div>
+      <input type="range" class="range-input" id="loanRange" min="10000" max="5000000" value="500000" step="10000"/>
+      <div style="display:flex;justify-content:space-between;margin-top:-18px;margin-bottom:20px;">
+        <span style="font-family:Rajdhani,sans-serif;font-size:11px;color:var(--dim);">₹10K</span>
+        <span style="font-family:Rajdhani,sans-serif;font-size:11px;color:var(--dim);">₹50L</span>
+      </div>
+      <div class="panel-h" style="margin-top:8px;">Live Offers</div>
+      <div class="offers-list">
+        <div class="offer-item">
+          <div><div class="offer-bank">InCred</div><div style="font-size:11px;color:var(--t2);">Pre-approved</div></div>
+          <div class="offer-rate">10.5%</div>
+        </div>
+        <div class="offer-item">
+          <div><div class="offer-bank">Aditya Birla</div><div style="font-size:11px;color:var(--t2);">Instant approval</div></div>
+          <div class="offer-rate">11.2%</div>
+        </div>
+        <div class="offer-item">
+          <div><div class="offer-bank">CreditSea</div><div style="font-size:11px;color:var(--t2);">Same day</div></div>
+          <div class="offer-rate">12.0%</div>
+        </div>
+      </div>
+      <div class="soft-note" style="margin-top:12px;">Zero hard pull — CIBIL safe</div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNER -->
+<section id="partner">
+  <div class="rv">
+    <div class="section-tag">// For Partners</div>
+    <h2 class="section-h">BECOME AN eFUNDZZ PARTNER</h2>
+    <p class="section-sub">30+ white-label products, inbuilt CRM, partner portal — the most powerful DSA stack in India. Drag to browse, hover to flip.</p>
+  </div>
+  <div class="partner-carousel-wrap" id="partnerWrap">
+    <div class="partner-carousel" id="partnerCarousel">
+      <div class="pc-card-wrap">
+        <div class="pc-card">
+          <div class="pc-front">
+            <div class="pc-icon">📦</div>
+            <div class="pc-title">30+ White-Label Products</div>
+            <div class="pc-desc">Personal, Credit Card, Business, Home, Insurance, and 26 more — all under your brand.</div>
+            <div class="pc-hint">Hover to explore →</div>
+          </div>
+          <div class="pc-back">
+            <div class="pc-back-title">✦ Features</div>
+            <ul class="pc-feats">
+              <li>Personal, Credit Card, Business Loan</li>
+              <li>Home, Education, Loan vs MF</li>
+              <li>Insurance, FD, Health Card</li>
+              <li>26 more — BNPL, micro-loans</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="pc-card-wrap">
+        <div class="pc-card">
+          <div class="pc-front">
+            <div class="pc-icon">📊</div>
+            <div class="pc-title">Partner Portal</div>
+            <div class="pc-desc">Real-time dashboard with live lead tracking, commission calculations, and analytics.</div>
+            <div class="pc-hint">Hover to explore →</div>
+          </div>
+          <div class="pc-back">
+            <div class="pc-back-title">✦ Features</div>
+            <ul class="pc-feats">
+              <li>Live lead tracking & status</li>
+              <li>Commission auto-calculation</li>
+              <li>Real-time bank approvals</li>
+              <li>Analytics & conversion funnels</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="pc-card-wrap">
+        <div class="pc-card">
+          <div class="pc-front">
+            <div class="pc-icon">🤝</div>
+            <div class="pc-title">Inbuilt CRM</div>
+            <div class="pc-desc">Auto-assign leads, follow-up reminders, conversion funnel tracking built right in.</div>
+            <div class="pc-hint">Hover to explore →</div>
+          </div>
+          <div class="pc-back">
+            <div class="pc-back-title">✦ Features</div>
+            <ul class="pc-feats">
+              <li>Auto-assign leads to agents</li>
+              <li>Smart follow-up reminders</li>
+              <li>Conversion funnel tracking</li>
+              <li>AI lead scoring engine</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="pc-card-wrap">
+        <div class="pc-card">
+          <div class="pc-front">
+            <div class="pc-icon">🔌</div>
+            <div class="pc-title">API Marketplace</div>
+            <div class="pc-desc">Credit bureau, eKYC, disbursement APIs at ₹0.8–₹2.5 per call — lowest in market.</div>
+            <div class="pc-hint">Hover to explore →</div>
+          </div>
+          <div class="pc-back">
+            <div class="pc-back-title">✦ Features</div>
+            <ul class="pc-feats">
+              <li>CIBIL, Experian, CRIF bureau</li>
+              <li>eKYC & video verification</li>
+              <li>Disbursement & NACH APIs</li>
+              <li>₹0.8–₹2.5/call — lowest cost</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="pc-card-wrap">
+        <div class="pc-card">
+          <div class="pc-front">
+            <div class="pc-icon">📈</div>
+            <div class="pc-title">Leads & Pipeline</div>
+            <div class="pc-desc">End-to-end visibility on every lead — approval rates, rejection analytics, disbursal.</div>
+            <div class="pc-hint">Hover to explore →</div>
+          </div>
+          <div class="pc-back">
+            <div class="pc-back-title">✦ Features</div>
+            <ul class="pc-feats">
+              <li>End-to-end lead visibility</li>
+              <li>Approval & rejection analytics</li>
+              <li>Disbursal tracking real-time</li>
+              <li>Bank-wise performance reports</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="pc-card-wrap">
+        <div class="pc-card">
+          <div class="pc-front">
+            <div class="pc-icon">💎</div>
+            <div class="pc-title">Lowest Cost Stack</div>
+            <div class="pc-desc">Zero setup fee. Pay-per-use pricing. No lock-in. Volume discounts from day one.</div>
+            <div class="pc-hint">Hover to explore →</div>
+          </div>
+          <div class="pc-back">
+            <div class="pc-back-title">✦ Features</div>
+            <ul class="pc-feats">
+              <li>Zero setup — start in 24hr</li>
+              <li>Pay-per-use only model</li>
+              <li>No lock-in contracts</li>
+              <li>Volume discounts from day 1</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="carousel-hint">← DRAG TO BROWSE · HOVER TO FLIP →</div>
+</section>
+
+<!-- PIPELINE -->
+<section id="pipeline">
+  <div class="rv">
+    <div class="section-tag">// Application Pipeline</div>
+    <h2 class="section-h">TRACK YOUR APPLICATIONS</h2>
+    <p class="section-sub">Real-time status across every bank you applied to. Drag to browse, hover for details.</p>
+  </div>
+  <div class="pipe-carousel-wrap" id="pipeWrap">
+    <div class="pipe-carousel" id="pipeCarousel">
+      <!-- Pipeline cards injected by JS -->
+    </div>
+  </div>
+  <div class="carousel-hint">← DRAG TO BROWSE · HOVER TO FLIP →</div>
+</section>
+
+<!-- BRE -->
+<section id="bre">
+  <div class="rv">
+    <div class="section-tag">// BRE Engine</div>
+    <h2 class="section-h">CIBIL SCORE INTELLIGENCE</h2>
+    <p class="section-sub">Our BRE engine analyzes your complete credit profile — match accuracy of 94%. Hover card to reveal score factors.</p>
+  </div>
+  <div class="bre-inner">
+    <div class="bre-left rv2">
+      <div class="cibil-card-wrap">
+        <div class="cibil-card">
+          <div class="cibil-front">
+            <div class="cibil-hint">// Hover to Reveal Score Factors</div>
+            <svg width="180" height="120" viewBox="0 0 180 120">
+              <defs>
+                <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#FF6000"/>
+                  <stop offset="50%" stop-color="#C084FC"/>
+                  <stop offset="100%" stop-color="#00BFFF"/>
+                </linearGradient>
+              </defs>
+              <path d="M 20 100 A 70 70 0 0 1 160 100" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="8" stroke-linecap="round"/>
+              <path d="M 20 100 A 70 70 0 0 1 160 100" fill="none" stroke="url(#arcGrad)" stroke-width="8" stroke-linecap="round" stroke-dasharray="220" stroke-dashoffset="60"/>
+            </svg>
+            <div class="cibil-score">762</div>
+            <div class="cibil-label">GOOD — TOP 28% INDIA</div>
+            <div class="cibil-soft">🛡 Soft Pull · Score Always Safe</div>
+          </div>
+          <div class="cibil-back">
+            <div class="cibil-back-title">✦ Score Factors</div>
+            <div class="score-factor">
+              <div class="sf-label"><span>Payment History</span><span style="color:var(--sea)">92%</span></div>
+              <div class="sf-bar"><div class="sf-fill" style="width:92%;background:var(--sea);"></div></div>
+            </div>
+            <div class="score-factor">
+              <div class="sf-label"><span>Credit Utilisation</span><span style="color:var(--gold)">32%</span></div>
+              <div class="sf-bar"><div class="sf-fill" style="width:32%;background:var(--gold);"></div></div>
+            </div>
+            <div class="score-factor">
+              <div class="sf-label"><span>Credit Age</span><span style="color:var(--sky)">4 yrs</span></div>
+              <div class="sf-bar"><div class="sf-fill" style="width:60%;background:var(--sky);"></div></div>
+            </div>
+            <div class="score-factor">
+              <div class="sf-label"><span>Hard Enquiries</span><span style="color:var(--sea)">0</span></div>
+              <div class="sf-bar"><div class="sf-fill" style="width:100%;background:var(--sea);"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="bre-floats rv3">
+      <div class="bre-float">
+        <div class="f-title">⚡ Pre-Approved Offer</div>
+        <div class="f-val">₹3.5L @ 10.5%</div>
+        <div class="f-sub">InCred Finance · Instant Disbursal</div>
+      </div>
+      <div class="bre-float">
+        <div class="f-title">🧠 BRE Scan Result</div>
+        <div class="f-val">34 Banks Matched</div>
+        <div class="f-sub">Completed in 58 seconds · Zero hard pull</div>
+      </div>
+      <div class="bre-float">
+        <div class="f-title">📊 Eligibility Score</div>
+        <div class="f-val">HIGH — 94%</div>
+        <div class="f-sub">BRE Match Accuracy · Top tier profile</div>
+      </div>
+      <div class="bre-float">
+        <div class="f-title">🛡 CIBIL Impact</div>
+        <div class="f-val">0 Points</div>
+        <div class="f-sub">Soft pull only — score stays intact</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="how">
+  <div class="rv" style="text-align:center;">
+    <div class="section-tag" style="justify-content:center;">// Process</div>
+    <h2 class="section-h" style="text-align:center;">HOW IT WORKS</h2>
+    <p class="section-sub" style="margin:0 auto 48px;">Four steps from profile to offer. Powered by our BRE engine.</p>
+  </div>
+  <div class="how-grid">
+    <div class="how-card rv">
+      <div class="how-num">1</div>
+      <div class="how-icon">📱</div>
+      <div class="how-title">Enter Profile</div>
+      <div class="how-desc">Basic details — PAN, income, pincode. Takes under 2 minutes to complete.</div>
+    </div>
+    <div class="how-card rv">
+      <div class="how-num">2</div>
+      <div class="how-icon">🔍</div>
+      <div class="how-title">Soft Pull Scan</div>
+      <div class="how-desc">Our BRE engine checks your CIBIL score without any hard enquiry. Score untouched.</div>
+    </div>
+    <div class="how-card rv">
+      <div class="how-num">3</div>
+      <div class="how-icon">🏦</div>
+      <div class="how-title">120+ Banks Matched</div>
+      <div class="how-desc">AI matches your profile to 120+ lenders in 60 seconds. Best offers ranked first.</div>
+    </div>
+    <div class="how-card rv">
+      <div class="how-num">4</div>
+      <div class="how-icon">💸</div>
+      <div class="how-title">Disbursal</div>
+      <div class="how-desc">Choose your best offer. E-sign digitally. Funds in account within 24–48 hours.</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="rv" style="text-align:center;">
+    <div class="section-tag" style="justify-content:center;">// Scale</div>
+    <h2 class="section-h" style="text-align:center;">TRUSTED AT SCALE</h2>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card rv">
+      <div class="stat-num" data-target="120">0</div>
+      <div class="stat-label">+ Bank Partners</div>
+    </div>
+    <div class="stat-card rv">
+      <div class="stat-num" data-target="34">0</div>
+      <div class="stat-label">+ Lenders Integrated</div>
+    </div>
+    <div class="stat-card rv">
+      <div class="stat-num" data-target="30">0</div>
+      <div class="stat-label">+ Loan Products</div>
+    </div>
+    <div class="stat-card rv">
+      <div class="stat-num" data-target="15">0</div>
+      <div class="stat-label">K+ Happy Borrowers</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="rv">
+    <div class="section-tag" style="justify-content:center;">// Get Started</div>
+    <h2 class="section-h">READY FOR YOUR BEST OFFER?</h2>
+    <p>120+ banks. 60 seconds. Zero CIBIL impact. India's smartest loan platform.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn-primary" style="font-size:16px;padding:16px 40px;">Check My Eligibility →</button>
+      <button class="btn-secondary" style="font-size:16px;padding:16px 40px;">Become a Partner</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">e<span>FUNDZZ</span></div>
+      <div class="footer-tagline">India's smartest loan platform — powered by BRE intelligence. 120+ banks, zero CIBIL impact.</div>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="#">Personal Loan</a></li>
+        <li><a href="#">Credit Card</a></li>
+        <li><a href="#">Business Loan</a></li>
+        <li><a href="#">Education Loan</a></li>
+        <li><a href="#">Home Loan</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Partners</h4>
+      <ul>
+        <li><a href="#">Partner Portal</a></li>
+        <li><a href="#">API Marketplace</a></li>
+        <li><a href="#">White-Label</a></li>
+        <li><a href="#">CRM Platform</a></li>
+        <li><a href="#">Pricing</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2025 eFUNDZZ. All rights reserved.</div>
+    <div>RBI Regulated · 256-bit SSL · Soft Pull Only</div>
+  </div>
+</footer>
+
+<script>
+// ==================== CURSOR ====================
+const csr = document.getElementById('csr');
+const csrRing = document.getElementById('csrRing');
+const csrRing2 = document.getElementById('csrRing2');
+let mx=0,my=0,rx=0,ry=0,r2x=0,r2y=0;
+
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  csr.style.left=mx+'px';csr.style.top=my+'px';
+});
+
+function animCursor(){
+  rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;
+  r2x+=(mx-r2x)*0.07;r2y+=(my-r2y)*0.07;
+  csrRing.style.left=rx+'px';csrRing.style.top=ry+'px';
+  csrRing2.style.left=r2x+'px';csrRing2.style.top=r2y+'px';
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+
+document.querySelectorAll('button,a,.chip,.prod-card-wrap,.pc-card-wrap,.pp-card-wrap,.cibil-card-wrap,.bank-pill').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{csr.classList.add('expand');csrRing.classList.add('expand');});
+  el.addEventListener('mouseleave',()=>{csr.classList.remove('expand');csrRing.classList.remove('expand');});
+});
+
+// ==================== STARS ====================
+const starsEl = document.getElementById('heroStars');
+for(let i=0;i<80;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  const sz=Math.random()*2+0.5;
+  s.style.cssText=`width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;opacity:${Math.random()*0.7+0.1};animation-delay:${Math.random()*4}s;animation-duration:${2+Math.random()*4}s;`;
+  starsEl.appendChild(s);
+}
+
+// ==================== PRELOADER ====================
+const PRE_ICONS=['💳','₹','📊','🏦','👤','🏠','🧠','🔌','🏢'];
+const orbit=document.getElementById('preOrbit');
+const R=110;
+PRE_ICONS.forEach((ic,i)=>{
+  const ang=(360/PRE_ICONS.length)*i*(Math.PI/180);
+  const x=Math.cos(ang)*R;
+  const y=Math.sin(ang)*R;
+  const el=document.createElement('div');
+  el.className='pre-icon';
+  el.textContent=ic;
+  el.style.cssText=`margin-left:${x-18}px;margin-top:${y-18}px;animation-delay:${i*0.1+0.3}s;`;
+  orbit.appendChild(el);
+});
+
+const statuses=['INITIALIZING CYBERTRON SYSTEMS…','CONNECTING TO 120+ BANK NODES…','LOADING BRE ENGINE…','CALIBRATING CREDIT MATRIX…'];
+let si=0;
+const preStatus=document.getElementById('preStatus');
+const statInt=setInterval(()=>{
+  si=(si+1)%statuses.length;
+  preStatus.textContent=statuses[si];
+},700);
+
+setTimeout(()=>{
+  clearInterval(statInt);
+  document.getElementById('pre').classList.add('out');
+},2800);
+
+// ==================== HERO ORBIT ====================
+const HERO_ICONS=['💳','₹','📊','🏦','👤','🏠','🧠','🔌','🏢','💰','🎓','🛡️'];
+const heroOrbit=document.getElementById('heroOrbit');
+HERO_ICONS.forEach((ic,i)=>{
+  const phi=Math.acos(-1+(2*i)/HERO_ICONS.length);
+  const theta=Math.sqrt(HERO_ICONS.length*Math.PI)*phi;
+  const R3=150;
+  const x=R3*Math.sin(phi)*Math.cos(theta);
+  const y=R3*Math.sin(phi)*Math.sin(theta);
+  const z=R3*Math.cos(phi);
+  const el=document.createElement('div');
+  el.className='oi';
+  el.textContent=ic;
+  el.style.cssText=`transform:translate3d(${x}px,${y}px,${z}px) rotateY(${-theta*(180/Math.PI)}deg);`;
+  heroOrbit.appendChild(el);
+});
+
+// ==================== TICKER ====================
+const banks=[
+  {n:'InCred',r:'10.5%'},{n:'CreditSea',r:'11.0%'},{n:'IDFC First',r:'11.5%'},
+  {n:'Aditya Birla',r:'12.0%'},{n:'Bajaj Fin',r:'12.5%'},{n:'Kotak',r:'10.75%'},
+  {n:'Tata Cap',r:'11.25%'},{n:'Muthoot',r:'13.0%'},{n:'L&T Fin',r:'12.75%'},
+  {n:'HDB Fin',r:'13.5%'},{n:'Piramal',r:'11.0%'},{n:'HDFC',r:'10.9%'},
+];
+const tickerEl=document.getElementById('ticker');
+const tickHTML=banks.map(b=>`<div class="tick-item"><div class="dot"></div>${b.n}<span class="rate">${b.r} p.a.</span></div>`).join('');
+tickerEl.innerHTML=tickHTML+tickHTML;
+
+// ==================== BANKS CYLINDER ====================
+const BANKS_DATA=[
+  'SBI','HDFC','ICICI','Axis','Kotak','PNB','BOB','Canara','Union',
+  'IDFC','InCred','Bajaj','Tata Cap','L&T','HDB','Muthoot','Piramal',
+  'CreditSea','Aditya Birla','Shriram','Mahindra','Hero Fin','Cholamandalam',
+  'IIFL'
+];
+const cylEl=document.getElementById('bankCyl');
+const cylWrap=document.getElementById('cylWrap');
+const CYL_R=550;
+const N=BANKS_DATA.length;
+
+BANKS_DATA.forEach((b,i)=>{
+  const angle=(360/N)*i;
+  const row=i%2;
+  const el=document.createElement('div');
+  el.className='bank-pill';
+  el.innerHTML=`<div class="logo">${b.slice(0,4).toUpperCase()}</div><div class="bname">${b}</div><div class="digital">⚡ Digital</div>`;
+  el.style.cssText=`
+    transform:rotateY(${angle}deg) translateZ(${CYL_R}px) translateY(${row===0?-40:40}px);
+    margin-left:-80px;margin-top:-22px;
+  `;
+  cylEl.appendChild(el);
+});
+
+// Hover-reveal mask
+let autoAngle=0;
+let isDragging=false;
+let lastX=0;
+let manualAngle=0;
+
+cylWrap.addEventListener('mousemove',e=>{
+  const r=cylWrap.getBoundingClientRect();
+  const px=((e.clientX-r.left)/r.width*100).toFixed(1)+'%';
+  const py=((e.clientY-r.top)/r.height*100).toFixed(1)+'%';
+  cylWrap.style.setProperty('--mx',px);
+  cylWrap.style.setProperty('--my',py);
+  cylWrap.classList.add('revealed');
+});
+cylWrap.addEventListener('mouseleave',()=>{cylWrap.classList.remove('revealed');});
+
+// Cylinder drag
+cylWrap.addEventListener('mousedown',e=>{isDragging=true;lastX=e.clientX;cylEl.style.animationPlayState='paused';});
+document.addEventListener('mouseup',()=>{isDragging=false;});
+document.addEventListener('mousemove',e=>{
+  if(!isDragging)return;
+  const dx=e.clientX-lastX;
+  manualAngle+=dx*0.3;
+  lastX=e.clientX;
+  cylEl.style.transform=`rotateY(${manualAngle}deg)`;
+});
+
+// ==================== DRAGGABLE CAROUSELS ====================
+function makeCarouselDraggable(wrap,inner){
+  let down=false,startX,startScroll;
+  wrap.addEventListener('mousedown',e=>{down=true;startX=e.pageX;startScroll=inner.scrollLeft;wrap.style.cursor='grabbing';});
+  document.addEventListener('mouseup',()=>{down=false;wrap.style.cursor='grab';});
+  document.addEventListener('mousemove',e=>{
+    if(!down)return;
+    e.preventDefault();
+    const dx=e.pageX-startX;
+    inner.scrollLeft=startScroll-dx;
+  },{passive:false});
+}
+makeCarouselDraggable(document.getElementById('partnerWrap'),document.getElementById('partnerCarousel'));
+makeCarouselDraggable(document.getElementById('pipeWrap'),document.getElementById('pipeCarousel'));
+
+// ==================== PIPELINE CARDS ====================
+const PIPELINE=[
+  {icon:'📤',bank:'CreditSea',amount:'₹3.5L',rate:'10.0% p.a.',status:'Applied',statusColor:'var(--sea)',statusBg:'rgba(0,201,167,0.1)',details:['OTP verified, soft pull done','Zero documents submitted','BRE matched to profile','Awaiting bank review']},
+  {icon:'🔍',bank:'InCred',amount:'₹2.8L',rate:'13.49% p.a.',status:'In Review',statusColor:'var(--sky)',statusBg:'rgba(0,191,255,0.1)',details:['Bank processing application','Expected: 24–48 hours','Soft pull only — no hard query','Documents pre-verified by BRE']},
+  {icon:'✅',bank:'IDFC First',amount:'₹4.2L',rate:'10.75% p.a.',status:'Approved',statusColor:'var(--purple)',statusBg:'rgba(192,132,252,0.1)',details:['Sanction letter ready','EMI: ₹9,840/month','Digital signing pending','Soft pull confirmed']},
+  {icon:'💸',bank:'Aditya Birla',amount:'₹1.5L',rate:'12.99% p.a.',status:'Disbursed',statusColor:'var(--gold)',statusBg:'rgba(255,179,0,0.1)',details:['Funds credited to account','TXN ID: AB2025XXXX','Soft pull confirmed — score intact','EMI starts next month']},
+  {icon:'⏱',bank:'Kotak',amount:'₹5L',rate:'11.5% p.a.',status:'Offer Expired',statusColor:'var(--red)',statusBg:'rgba(255,68,68,0.1)',details:['30-day validity elapsed','No hard enquiry logged','Re-apply to renew eligibility','Score unaffected']},
+  {icon:'📄',bank:'Bajaj Fin',amount:'₹3L',rate:'13.0% p.a.',status:'Pending Docs',statusColor:'var(--orange)',statusBg:'rgba(255,96,0,0.1)',details:['Selfie verification required','Bank statement (optional)','Soft pull already done','Documents needed within 5 days']},
+];
+const pipeCar=document.getElementById('pipeCarousel');
+PIPELINE.forEach(p=>{
+  const wrap=document.createElement('div');
+  wrap.className='pp-card-wrap';
+  wrap.innerHTML=`
+    <div class="pp-card">
+      <div class="pp-front" style="border-color:${p.statusColor}33;">
+        <div class="pp-stage-icon">${p.icon}</div>
+        <div class="pp-bank" style="color:${p.statusColor}">${p.bank}</div>
+        <div class="pp-amount">${p.amount}</div>
+        <div class="pp-rate">${p.rate}</div>
+        <div class="pp-status" style="color:${p.statusColor};background:${p.statusBg};border:1px solid ${p.statusColor}44;">${p.status}</div>
+        <div class="pp-hint">Hover for details ↻</div>
+      </div>
+      <div class="pp-back" style="border-color:${p.statusColor}33;">
+        <div class="pp-back-title" style="color:${p.statusColor}">✦ Stage Details</div>
+        <ul class="pp-details">
+          ${p.details.map(d=>`<li>${d}</li>`).join('')}
+        </ul>
+        <div class="pp-soft">🛡 Soft pull only — CIBIL untouched</div>
+      </div>
+    </div>`;
+  pipeCar.appendChild(wrap);
+});
+
+// ==================== APPLY STEPS ====================
+window.goStep=function(n){
+  document.querySelectorAll('.step-form').forEach(f=>f.classList.remove('active'));
+  document.querySelectorAll('.apply-step').forEach((s,i)=>{
+    s.classList.remove('active','done');
+    if(i+1<n) s.classList.add('done');
+    if(i+1===n) s.classList.add('active');
+  });
+  document.getElementById('sf'+n).classList.add('active');
+  if(n===4) startBRE();
+};
+
+window.sendOTP=function(){
+  document.getElementById('otpSection').style.display='block';
+  const boxes=document.querySelectorAll('.otp-box');
+  boxes[0].focus();
+  boxes.forEach((b,i)=>{
+    b.addEventListener('input',()=>{if(b.value&&i<boxes.length-1) boxes[i+1].focus();});
+  });
+};
+
+function startBRE(){
+  const msgs=['Running BRE engine…','Analyzing credit profile…','Matching 120+ banks…','Calculating eligibility…','Ranking best offers…'];
+  let mi=0;const bar=document.getElementById('breBar');
+  const msgEl=document.getElementById('breMsg');
+  let pct=0;
+  const iv=setInterval(()=>{
+    pct=Math.min(pct+2,100);
+    bar.style.width=pct+'%';
+    if(mi<msgs.length && pct>(mi+1)*(100/msgs.length)){msgEl.textContent=msgs[mi++];}
+    if(pct>=100){
+      clearInterval(iv);
+      setTimeout(()=>{
+        document.getElementById('breAnim').style.display='none';
+        document.getElementById('offersResult').style.display='block';
+      },400);
+    }
+  },50);
+}
+
+// ==================== LOAN SLIDER ====================
+const loanRange=document.getElementById('loanRange');
+const sliderVal=document.getElementById('sliderVal');
+const sliderWord=document.getElementById('sliderWord');
+const words=['','Ten Thousand','Twenty-Five Thousand','Fifty Thousand','One Lakh','Two Lakh','Five Lakh','Ten Lakh','Twenty-Five Lakh','Fifty Lakh'];
+
+function numToWord(n){
+  if(n>=5000000) return 'Fifty Lakh';
+  if(n>=2500000) return 'Twenty-Five Lakh';
+  if(n>=1000000) return 'Ten Lakh';
+  if(n>=500000) return 'Five Lakh';
+  if(n>=200000) return 'Two Lakh';
+  if(n>=100000) return 'One Lakh';
+  if(n>=50000) return 'Fifty Thousand';
+  if(n>=25000) return 'Twenty-Five Thousand';
+  return 'Ten Thousand';
+}
+function updateSlider(){
+  const v=parseInt(loanRange.value);
+  const formatted=v>=100000?(v/100000).toFixed(1)+'L':'₹'+v.toLocaleString('en-IN');
+  sliderVal.textContent='₹'+formatted.replace('₹','');
+  sliderWord.textContent=numToWord(v);
+  const pct=((v-10000)/(5000000-10000)*100).toFixed(1);
+  loanRange.style.setProperty('--pct',pct+'%');
+}
+loanRange.addEventListener('input',updateSlider);
+updateSlider();
+
+// ==================== STATS COUNTER ====================
+const statNums=document.querySelectorAll('.stat-num[data-target]');
+function easeOut(t){return 1-Math.pow(1-t,3);}
+
+function animateCount(el){
+  const target=parseInt(el.dataset.target);
+  const dur=1800;const start=Date.now();
+  function step(){
+    const p=Math.min((Date.now()-start)/dur,1);
+    el.textContent=Math.floor(easeOut(p)*target);
+    if(p<1) requestAnimationFrame(step);
+    else el.textContent=target;
+  }
+  step();
+}
+
+// ==================== SCROLL REVEALS ====================
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('vis');
+      if(e.target.querySelector('.stat-num[data-target]')){
+        e.target.querySelectorAll('.stat-num[data-target]').forEach(animateCount);
+      }
+      if(e.target.dataset.target) animateCount(e.target);
+    }
+  });
+},{threshold:0.15});
+
+document.querySelectorAll('.rv,.rv2,.rv3,.stat-num[data-target]').forEach(el=>io.observe(el));
+
+// ==================== CHIPS ====================
+document.querySelectorAll('.chip').forEach(c=>{
+  c.addEventListener('click',()=>{
+    document.querySelectorAll('.chip').forEach(x=>x.classList.remove('selected'));
+    c.classList.add('selected');
+  });
+});
+</script>
+</body>
+</html>

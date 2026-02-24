@@ -1,0 +1,2314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>eFUNDZZ — India's Smartest Loan Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Bricolage+Grotesque:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+/* =========================================
+   ROOT TOKENS
+========================================= */
+:root{
+  --bg:#04060C;
+  --s1:#080D18;
+  --s2:#0C1220;
+  --s3:#111827;
+  --s4:#1a2332;
+  --ac:#FF5722;         /* orange accent — used SPARINGLY */
+  --ac2:#FF8A65;
+  --em:#00C896;         /* emerald CTA */
+  --em2:#00A87D;
+  --blue:#2563EB;
+  --gold:#F59E0B;
+  --t:#EDF2FF;
+  --t2:#C5D0E8;
+  --m:#6B7FA3;
+  --dim:#3A4560;
+  --border:rgba(255,255,255,0.06);
+  --border-ac:rgba(255,87,34,0.2);
+  --glow-ac:rgba(255,87,34,0.18);
+  --glow-em:rgba(0,200,150,0.18);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  background:var(--bg);
+  color:var(--t);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* grain overlay */
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:0.018;pointer-events:none;z-index:9990;
+}
+
+/* =========================================
+   CURSOR
+========================================= */
+.csr{
+  width:9px;height:9px;
+  background:var(--em);border-radius:50%;
+  position:fixed;pointer-events:none;z-index:99999;
+  transform:translate(-50%,-50%);
+  mix-blend-mode:screen;
+  transition:width .15s,height .15s,background .2s;
+}
+.csr-ring{
+  width:28px;height:28px;
+  border:1.5px solid rgba(0,200,150,0.35);
+  border-radius:50%;
+  position:fixed;pointer-events:none;z-index:99998;
+  transform:translate(-50%,-50%);
+}
+.csr.expand,.csr-ring.expand{width:48px;height:48px;border-color:rgba(0,200,150,0.15);}
+
+/* =========================================
+   PRELOADER
+========================================= */
+#pre{
+  position:fixed;inset:0;background:var(--bg);z-index:9500;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0;
+  transition:opacity .7s ease, visibility .7s ease;
+}
+#pre.out{opacity:0;visibility:hidden;}
+.pre-wordmark{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:clamp(2.8rem,6vw,4.5rem);
+  font-weight:800;letter-spacing:-0.05em;
+  display:flex;align-items:center;gap:0;
+  overflow:hidden;
+}
+.pre-wordmark .char{
+  display:inline-block;
+  opacity:0;transform:translateY(60px);
+  animation:charDrop .5s cubic-bezier(.34,1.56,.64,1) forwards;
+}
+@keyframes charDrop{to{opacity:1;transform:translateY(0);}}
+.pre-wordmark .e-char{color:var(--ac);}
+.pre-line{
+  width:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--em),transparent);
+  margin-top:20px;
+  animation:lineExpand 1.4s 1s cubic-bezier(.4,0,.2,1) forwards;
+}
+@keyframes lineExpand{to{width:260px;}}
+.pre-status{
+  margin-top:16px;
+  font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--m);opacity:0;
+  animation:fadeIn .4s 1.4s forwards;
+}
+@keyframes fadeIn{to{opacity:1;}}
+.pre-dots{display:flex;gap:6px;margin-top:24px;opacity:0;animation:fadeIn .4s 1.6s forwards;}
+.pre-dot{
+  width:5px;height:5px;border-radius:50%;background:var(--dim);
+  animation:dotPulse 1.2s ease-in-out infinite;
+}
+.pre-dot:nth-child(2){animation-delay:.2s;}
+.pre-dot:nth-child(3){animation-delay:.4s;}
+@keyframes dotPulse{0%,100%{background:var(--dim);}50%{background:var(--em);}}
+
+/* =========================================
+   VIEWS
+========================================= */
+#view-landing,#view-app{display:none;}
+#view-landing.show,#view-app.show{display:block;}
+
+/* =========================================
+   NAV
+========================================= */
+#main-nav{
+  position:fixed;top:0;left:0;right:0;z-index:600;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 64px;height:66px;
+  background:rgba(4,6,12,0.82);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  transition:background .3s;
+}
+.nav-wordmark{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-weight:800;font-size:1.5rem;letter-spacing:-0.04em;
+  display:flex;align-items:center;cursor:none;
+}
+.nav-wordmark .e{color:var(--ac);}
+.nav-wordmark .rest{color:var(--t);}
+.nav-links{display:flex;align-items:center;gap:6px;}
+.nav-links a{
+  text-decoration:none;color:var(--m);
+  font-size:.875rem;font-weight:500;
+  padding:7px 14px;border-radius:8px;
+  transition:color .2s,background .2s;cursor:none;
+}
+.nav-links a:hover{color:var(--t);background:rgba(255,255,255,.04);}
+.nav-cta{
+  background:var(--em);color:#fff!important;
+  padding:9px 22px!important;border-radius:9px!important;
+  font-weight:700!important;
+  transition:transform .2s,box-shadow .2s,background .2s!important;
+}
+.nav-cta:hover{
+  transform:translateY(-1px)!important;
+  box-shadow:0 8px 28px var(--glow-em)!important;
+  background:var(--em2)!important;
+}
+.nav-login{
+  border:1px solid var(--border)!important;
+  background:transparent!important;color:var(--t2)!important;
+}
+.nav-login:hover{border-color:rgba(255,255,255,.15)!important;background:rgba(255,255,255,.04)!important;}
+
+/* =========================================
+   HERO
+========================================= */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;
+  padding:110px 40px 60px;
+  position:relative;overflow:hidden;
+}
+
+/* animated mesh background */
+.hero-mesh{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%,rgba(37,99,235,.12),transparent 60%),
+    radial-gradient(ellipse 50% 40% at 90% 80%,rgba(0,200,150,.07),transparent 50%),
+    radial-gradient(ellipse 40% 50% at 5% 70%,rgba(255,87,34,.05),transparent 50%);
+}
+
+/* floating grid lines */
+.hero-grid-lines{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:72px 72px;
+  mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,black 30%,transparent 100%);
+}
+
+/* animated orbs */
+.orb{position:absolute;border-radius:50%;filter:blur(100px);pointer-events:none;}
+.orb1{width:500px;height:500px;background:rgba(37,99,235,.06);top:0;left:-5%;animation:orbFloat 11s ease-in-out infinite;}
+.orb2{width:400px;height:400px;background:rgba(0,200,150,.05);bottom:5%;right:0%;animation:orbFloat 13s 2s ease-in-out infinite;}
+.orb3{width:300px;height:300px;background:rgba(255,87,34,.04);top:30%;right:15%;animation:orbFloat 9s 4s ease-in-out infinite;}
+@keyframes orbFloat{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-30px) scale(1.06);}}
+
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(0,200,150,.08);
+  border:1px solid rgba(0,200,150,.22);
+  border-radius:100px;
+  padding:5px 16px;
+  font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--em);margin-bottom:28px;
+  animation:riseIn .7s .1s both;
+}
+.tag-pulse{width:6px;height:6px;background:var(--em);border-radius:50%;animation:tagPulse 2s infinite;}
+@keyframes tagPulse{0%,100%{box-shadow:0 0 0 0 rgba(0,200,150,.5);}50%{box-shadow:0 0 0 7px rgba(0,200,150,0);}}
+
+.hero h1{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:clamp(3rem,7.5vw,7rem);
+  font-weight:800;letter-spacing:-.05em;line-height:.93;
+  margin-bottom:22px;
+  animation:riseIn .7s .15s both;
+}
+.hero h1 em{
+  font-style:normal;display:block;
+  background:linear-gradient(135deg,#3B82F6,var(--em) 60%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+
+.hero-sub{
+  max-width:580px;margin:0 auto 12px;
+  font-size:1.08rem;color:var(--m);line-height:1.75;font-weight:400;
+  animation:riseIn .7s .2s both;
+}
+
+.hero-note{
+  font-size:.8rem;color:var(--dim);margin-bottom:44px;
+  animation:riseIn .7s .25s both;
+}
+
+.hero-actions{
+  display:flex;gap:12px;justify-content:center;flex-wrap:wrap;
+  margin-bottom:70px;
+  animation:riseIn .7s .3s both;
+}
+
+.btn-em{
+  background:var(--em);color:#fff;
+  padding:15px 34px;border-radius:12px;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-weight:700;font-size:.95rem;
+  text-decoration:none;border:none;cursor:none;
+  display:inline-flex;align-items:center;gap:9px;
+  transition:transform .2s,box-shadow .2s,background .2s;
+}
+.btn-em:hover{transform:translateY(-2px);box-shadow:0 20px 50px var(--glow-em);background:var(--em2);}
+.btn-outline{
+  background:transparent;color:var(--t2);
+  padding:15px 34px;border-radius:12px;
+  font-size:.95rem;
+  text-decoration:none;border:1px solid var(--border);cursor:none;
+  display:inline-flex;align-items:center;gap:9px;
+  transition:border-color .2s,background .2s,color .2s;
+}
+.btn-outline:hover{border-color:rgba(255,255,255,.15);background:rgba(255,255,255,.03);color:var(--t);}
+
+/* trust pills */
+.trust-row{
+  display:flex;align-items:center;justify-content:center;
+  gap:24px;flex-wrap:wrap;
+  animation:riseIn .7s .38s both;
+}
+.trust-pill{
+  display:flex;align-items:center;gap:7px;
+  font-size:.76rem;color:var(--m);font-weight:500;
+}
+.trust-pill .tp-icon{font-size:.9rem;}
+.trust-sep{width:1px;height:16px;background:var(--border);}
+
+@keyframes riseIn{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:none;}}
+
+/* =========================================
+   TICKER / MARQUEE
+========================================= */
+.ticker-wrap{
+  padding:20px 0;overflow:hidden;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  background:var(--s1);position:relative;
+}
+.ticker-label{
+  position:absolute;left:0;top:0;bottom:0;z-index:2;
+  display:flex;align-items:center;
+  padding:0 20px 0 40px;
+  background:linear-gradient(90deg,var(--s1) 70%,transparent);
+  font-size:.65rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--ac);white-space:nowrap;
+}
+.ticker-track{
+  display:flex;gap:0;
+  animation:ticker 30s linear infinite;
+}
+@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.ticker-item{
+  display:flex;align-items:center;gap:10px;
+  padding:0 28px;white-space:nowrap;
+  font-size:.82rem;font-weight:600;color:var(--m);
+  flex-shrink:0;
+}
+.ticker-item .ti-dot{width:4px;height:4px;background:var(--border);border-radius:50%;}
+.ticker-item.highlight .ti-name{color:var(--t2);}
+
+/* bank logos hover reveal strip */
+.banks-sec{
+  padding:72px 64px;
+  background:var(--s1);
+  border-bottom:1px solid var(--border);
+}
+.banks-label{
+  text-align:center;font-size:.68rem;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--dim);
+  margin-bottom:36px;
+}
+.banks-grid{
+  display:flex;flex-wrap:wrap;gap:10px;
+  max-width:1100px;margin:0 auto;justify-content:center;
+}
+.bank-pill{
+  display:flex;align-items:center;gap:9px;
+  background:var(--s2);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:10px 18px;
+  font-size:.8rem;font-weight:600;
+  color:var(--m);
+  cursor:none;
+  transition:all .25s cubic-bezier(.34,1.56,.64,1);
+  position:relative;overflow:hidden;
+}
+.bank-pill::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(0,200,150,.06),rgba(37,99,235,.04));
+  opacity:0;transition:opacity .25s;
+}
+.bank-pill:hover{
+  border-color:rgba(0,200,150,.3);
+  color:var(--t);
+  transform:translateY(-3px) scale(1.03);
+  box-shadow:0 12px 30px rgba(0,0,0,.4),0 0 0 1px rgba(0,200,150,.15);
+}
+.bank-pill:hover::before{opacity:1;}
+.bank-pill .bp-logo{
+  width:28px;height:28px;border-radius:7px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.7rem;font-weight:800;flex-shrink:0;
+  transition:transform .25s;
+}
+.bank-pill:hover .bp-logo{transform:scale(1.1);}
+.bank-pill .bp-digital{
+  font-size:.58rem;font-weight:800;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--em);
+  background:rgba(0,200,150,.1);border-radius:4px;
+  padding:2px 6px;margin-left:auto;
+  opacity:0;transition:opacity .2s;
+}
+.bank-pill:hover .bp-digital{opacity:1;}
+
+/* =========================================
+   SECTIONS UTIL
+========================================= */
+.sec{padding:100px 64px;}
+.sec-inner{max-width:1200px;margin:0 auto;}
+.sec-label{
+  font-size:.65rem;font-weight:800;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--em);margin-bottom:12px;
+}
+.sec-h{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:clamp(2rem,4vw,3rem);font-weight:800;
+  letter-spacing:-.04em;line-height:1.05;margin-bottom:10px;
+}
+.sec-sub{
+  color:var(--m);font-size:.95rem;
+  max-width:540px;line-height:1.75;font-weight:400;
+  margin-bottom:60px;
+}
+
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s ease;}
+.rv.vi{opacity:1;transform:none;}
+.rv2{opacity:0;transform:translateX(-28px);transition:opacity .7s ease,transform .7s ease;}
+.rv2.vi{opacity:1;transform:none;}
+.rv3{opacity:0;transform:translateX(28px);transition:opacity .7s ease,transform .7s ease;}
+.rv3.vi{opacity:1;transform:none;}
+
+/* =========================================
+   PRODUCTS SECTION
+========================================= */
+#loans-section{scroll-margin-top:80px;}
+.products-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  max-width:1200px;margin:0 auto;
+}
+.pcard{
+  background:var(--s2);
+  border:1px solid var(--border);
+  border-radius:20px;padding:28px;
+  position:relative;overflow:hidden;
+  cursor:none;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),border-color .3s,box-shadow .3s;
+}
+.pcard::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle 180px at var(--mx,50%) var(--my,50%),rgba(0,200,150,.06),transparent 70%);
+  opacity:0;transition:opacity .3s;
+}
+.pcard:hover::after{opacity:1;}
+.pcard:hover{
+  transform:translateY(-6px);
+  border-color:rgba(0,200,150,.2);
+  box-shadow:0 24px 60px rgba(0,0,0,.5);
+}
+.pcard.featured{
+  background:linear-gradient(135deg,rgba(0,200,150,.07),rgba(37,99,235,.04));
+  border-color:rgba(0,200,150,.18);
+}
+.pcard.span2{grid-column:span 2;}
+
+.pc-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px;}
+.pc-icon{
+  width:52px;height:52px;border-radius:16px;
+  display:flex;align-items:center;justify-content:center;font-size:1.4rem;
+}
+.pi-teal{background:rgba(0,200,150,.12);}
+.pi-blue{background:rgba(37,99,235,.12);}
+.pi-amber{background:rgba(245,158,11,.12);}
+.pi-rose{background:rgba(244,63,94,.12);}
+.pi-violet{background:rgba(139,92,246,.12);}
+.pi-cyan{background:rgba(6,182,212,.12);}
+
+.pc-badge{
+  font-size:.6rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  padding:4px 10px;border-radius:100px;
+}
+.badge-digital{background:rgba(0,200,150,.12);color:var(--em);}
+.badge-lead{background:rgba(37,99,235,.12);color:#60A5FA;}
+.badge-popular{background:rgba(245,158,11,.12);color:var(--gold);}
+
+.pcard h3{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:1.15rem;font-weight:700;margin-bottom:8px;letter-spacing:-.02em;
+}
+.pcard p{color:var(--m);font-size:.84rem;line-height:1.65;margin-bottom:18px;}
+.pc-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-top:16px;border-top:1px solid var(--border);
+}
+.pc-rate{font-family:'Bricolage Grotesque',sans-serif;font-size:1rem;font-weight:700;color:var(--t);}
+.pc-rate span{font-family:'Plus Jakarta Sans',sans-serif;font-size:.72rem;font-weight:400;color:var(--m);margin-left:4px;}
+.pc-apply{
+  background:transparent;
+  border:1px solid var(--border);
+  color:var(--m);
+  padding:8px 16px;border-radius:8px;
+  font-size:.78rem;font-weight:700;cursor:none;
+  display:flex;align-items:center;gap:6px;
+  transition:all .2s;
+}
+.pcard:hover .pc-apply{
+  background:var(--em);border-color:var(--em);color:#fff;
+}
+
+/* =========================================
+   LOAN APPLICATION FORM SECTION
+========================================= */
+#apply-section{scroll-margin-top:80px;}
+.apply-layout{
+  display:grid;
+  grid-template-columns:1fr 420px;
+  gap:28px;
+  max-width:1200px;margin:0 auto;
+  align-items:start;
+}
+
+/* step indicator */
+.step-track{
+  display:flex;gap:0;margin-bottom:32px;
+}
+.step-item{
+  display:flex;align-items:center;gap:0;
+  position:relative;flex:1;
+}
+.step-item:last-child{flex:0 0 auto;}
+.step-circle{
+  width:32px;height:32px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.75rem;font-weight:800;flex-shrink:0;
+  border:1.5px solid var(--border);background:var(--s2);color:var(--m);
+  transition:all .3s;z-index:1;
+}
+.step-circle.active{border-color:var(--em);background:var(--em);color:#fff;}
+.step-circle.done{border-color:var(--em);background:rgba(0,200,150,.1);color:var(--em);}
+.step-line{flex:1;height:1px;background:var(--border);margin:0 0 0 0;transition:background .3s;}
+.step-line.done{background:var(--em);}
+.step-lbl{
+  position:absolute;top:38px;left:50%;transform:translateX(-50%);
+  font-size:.65rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--dim);white-space:nowrap;
+}
+.step-item .step-circle.active ~ .step-lbl,.step-item .step-circle.done ~ .step-lbl{color:var(--em);}
+
+/* form panels */
+.form-panel{
+  background:var(--s2);
+  border:1px solid var(--border);
+  border-radius:20px;padding:32px;
+  margin-bottom:16px;
+}
+.form-panel.hidden{display:none;}
+.fp-head{
+  display:flex;align-items:center;gap:14px;
+  margin-bottom:24px;padding-bottom:18px;
+  border-bottom:1px solid var(--border);
+}
+.fp-num{
+  width:34px;height:34px;border-radius:10px;
+  background:rgba(0,200,150,.1);border:1px solid rgba(0,200,150,.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;font-weight:800;color:var(--em);flex-shrink:0;
+}
+.fp-title{font-family:'Bricolage Grotesque',sans-serif;font-size:1rem;font-weight:700;}
+.fp-sub{font-size:.75rem;color:var(--m);margin-top:2px;}
+
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.fgrid.c1{grid-template-columns:1fr;}
+.fgrid.c3{grid-template-columns:1fr 1fr 1fr;}
+.field{display:flex;flex-direction:column;gap:5px;}
+.field label{
+  font-size:.66rem;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--dim);
+}
+.field input,.field select,.field textarea{
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:10px;padding:11px 14px;
+  font-size:.88rem;color:var(--t);
+  font-family:'Plus Jakarta Sans',sans-serif;
+  outline:none;transition:border-color .2s,background .2s;
+  width:100%;
+}
+.field input:focus,.field select:focus{
+  border-color:rgba(0,200,150,.4);
+  background:rgba(0,200,150,.03);
+}
+.field select{cursor:none;color:var(--t2);}
+.field select option{background:var(--s2);}
+.field input::placeholder{color:var(--dim);}
+
+.phone-wrap{display:flex;gap:9px;}
+.flag-btn{
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);
+  border-radius:10px;padding:11px 14px;
+  display:flex;align-items:center;gap:7px;
+  color:var(--m);font-size:.84rem;white-space:nowrap;flex-shrink:0;
+}
+
+/* form-section soft note */
+.soft-note{
+  display:flex;align-items:center;gap:8px;
+  font-size:.73rem;color:var(--m);
+  background:rgba(0,200,150,.05);
+  border:1px solid rgba(0,200,150,.12);
+  border-radius:10px;padding:10px 14px;
+  margin-top:10px;
+}
+.sn-pulse{width:7px;height:7px;border-radius:50%;background:var(--em);animation:tagPulse 2s infinite;flex-shrink:0;}
+
+/* form nav */
+.form-nav{
+  display:flex;gap:10px;margin-top:4px;
+}
+.btn-next{
+  background:var(--em);color:#fff;
+  border:none;border-radius:11px;padding:13px 28px;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-weight:700;font-size:.9rem;cursor:none;
+  display:flex;align-items:center;gap:8px;
+  transition:transform .2s,box-shadow .2s,background .2s;
+  flex:1;justify-content:center;
+}
+.btn-next:hover{transform:translateY(-1px);box-shadow:0 12px 36px var(--glow-em);background:var(--em2);}
+.btn-back{
+  background:transparent;border:1px solid var(--border);
+  border-radius:11px;padding:13px 22px;
+  color:var(--m);font-size:.9rem;cursor:none;
+  transition:border-color .2s,color .2s;
+}
+.btn-back:hover{border-color:rgba(255,255,255,.15);color:var(--t);}
+
+/* OTP boxes */
+.otp-row{display:flex;gap:10px;}
+.otp-b{
+  flex:1;text-align:center;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:11px;padding:14px 8px;
+  font-size:1.4rem;font-family:'Bricolage Grotesque',sans-serif;
+  font-weight:700;color:var(--t);outline:none;
+  transition:border-color .2s,background .2s;
+}
+.otp-b:focus{border-color:var(--em);background:rgba(0,200,150,.05);}
+
+/* product select chips */
+.prod-chips{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:20px;}
+.prod-chip{
+  display:flex;align-items:center;gap:8px;
+  background:var(--s3);border:1px solid var(--border);
+  border-radius:100px;padding:9px 16px;
+  font-size:.8rem;font-weight:600;color:var(--m);
+  cursor:none;transition:all .2s;
+}
+.prod-chip:hover{border-color:rgba(0,200,150,.3);color:var(--t);}
+.prod-chip.sel{
+  background:rgba(0,200,150,.08);
+  border-color:rgba(0,200,150,.3);color:var(--em);
+}
+.prod-chip .pc-e{font-size:1rem;}
+
+/* =========================================
+   RIGHT PANEL — LOAN SLIDER + OFFERS
+========================================= */
+.right-panel{position:sticky;top:86px;}
+
+.slider-card{
+  background:linear-gradient(135deg,#0F4C35,#0D3B2A);
+  border:1px solid rgba(0,200,150,.2);
+  border-radius:20px;padding:26px;
+  margin-bottom:16px;
+}
+.sc-head{
+  font-size:.65rem;font-weight:800;letter-spacing:.15em;
+  text-transform:uppercase;color:rgba(255,255,255,.5);
+  margin-bottom:6px;
+}
+.sc-amount{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:2.2rem;font-weight:800;color:#fff;letter-spacing:-.04em;
+  margin-bottom:3px;
+}
+.sc-words{font-size:.68rem;color:rgba(255,255,255,.45);font-style:italic;margin-bottom:18px;}
+input.slider-input{
+  width:100%;-webkit-appearance:none;
+  height:4px;border-radius:4px;outline:none;cursor:none;
+  background:rgba(255,255,255,.2);
+}
+input.slider-input::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  width:22px;height:22px;border-radius:50%;
+  background:#fff;border:3px solid #00C896;
+  cursor:none;box-shadow:0 2px 10px rgba(0,0,0,.4);
+}
+.sc-minmax{
+  display:flex;justify-content:space-between;
+  font-size:.64rem;color:rgba(255,255,255,.35);margin-top:8px;
+}
+.sc-input-row{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:8px;
+}
+.sc-inline-input{
+  background:rgba(255,255,255,.15);border:none;
+  border-radius:8px;padding:7px 12px;
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:.95rem;font-weight:700;color:#fff;
+  width:130px;text-align:right;outline:none;
+}
+
+/* offers panel */
+.offers-wrap{
+  background:var(--s1);
+  border:1px solid var(--border);
+  border-radius:20px;
+  overflow:hidden;
+}
+.offers-header{
+  padding:18px 20px;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.oh-title{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:.95rem;font-weight:700;
+}
+.oh-count{
+  font-size:.65rem;font-weight:800;letter-spacing:.06em;
+  text-transform:uppercase;
+  background:rgba(0,200,150,.1);
+  border:1px solid rgba(0,200,150,.2);
+  color:var(--em);border-radius:100px;padding:3px 10px;
+}
+.offers-list{max-height:520px;overflow-y:auto;padding:12px;}
+.offers-list::-webkit-scrollbar{width:3px;}
+.offers-list::-webkit-scrollbar-thumb{background:var(--dim);border-radius:3px;}
+
+.offer-card{
+  background:var(--s2);
+  border:1px solid var(--border);
+  border-radius:14px;padding:16px;
+  margin-bottom:10px;cursor:none;
+  transition:border-color .25s,transform .25s,box-shadow .25s;
+  position:relative;overflow:hidden;
+}
+.offer-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--em),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.offer-card:hover{
+  border-color:rgba(0,200,150,.2);
+  transform:translateX(-2px);
+  box-shadow:4px 0 0 0 rgba(0,200,150,.15) inset;
+}
+.offer-card:hover::before{opacity:1;}
+.offer-card.digital-loan{border-left:2px solid var(--em);}
+
+.oc-row1{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.oc-bank{display:flex;align-items:center;gap:10px;}
+.oc-logo{
+  width:42px;height:42px;border-radius:11px;
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.65rem;font-weight:800;overflow:hidden;flex-shrink:0;
+}
+.oc-name{font-size:.85rem;font-weight:700;}
+.oc-type{
+  font-size:.6rem;font-weight:800;letter-spacing:.05em;
+  text-transform:uppercase;padding:2px 8px;border-radius:100px;margin-top:2px;
+  display:inline-block;
+}
+.type-digital{background:rgba(0,200,150,.1);color:var(--em);}
+.type-std{background:rgba(37,99,235,.1);color:#60A5FA;}
+.oc-apply{
+  background:var(--em);color:#fff;
+  border:none;border-radius:9px;padding:8px 16px;
+  font-size:.78rem;font-weight:800;cursor:none;
+  transition:transform .2s,box-shadow .2s,background .2s;
+  white-space:nowrap;
+}
+.oc-apply:hover{transform:translateY(-1px);box-shadow:0 8px 20px var(--glow-em);background:var(--em2);}
+.oc-apply:disabled{background:rgba(0,200,150,.2);color:var(--em);cursor:not-allowed;}
+
+.oc-stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.oc-stat{background:rgba(255,255,255,.02);border-radius:8px;padding:8px 10px;}
+.ocs-label{font-size:.6rem;color:var(--dim);text-transform:uppercase;letter-spacing:.07em;}
+.ocs-val{font-family:'Bricolage Grotesque',sans-serif;font-size:.88rem;font-weight:700;color:var(--t);margin-top:1px;}
+
+.insta-badge{
+  position:absolute;top:-1px;right:-1px;
+  background:var(--em);color:#fff;
+  font-size:.55rem;font-weight:800;letter-spacing:.08em;
+  text-transform:uppercase;padding:3px 9px;border-radius:0 13px 0 8px;
+}
+
+.applied-confirm{
+  background:rgba(0,200,150,.06);
+  border:1px solid rgba(0,200,150,.2);
+  border-radius:10px;padding:12px 14px;
+  display:flex;align-items:center;gap:10px;
+  margin-top:10px;
+  animation:riseIn .4s both;
+}
+.ac-icon{
+  width:32px;height:32px;border-radius:50%;background:var(--em);
+  display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;
+}
+.ac-t{font-size:.8rem;font-weight:700;color:var(--em);}
+.ac-s{font-size:.7rem;color:var(--m);}
+
+/* BRE loading */
+.bre-loading{padding:32px 16px;text-align:center;}
+.bre-rings{width:52px;height:52px;position:relative;margin:0 auto 16px;}
+.bre-ring{
+  position:absolute;inset:0;border-radius:50%;
+  border:2px solid transparent;
+  animation:breSpin 1.2s linear infinite;
+}
+.bre-ring:nth-child(1){border-top-color:var(--em);animation-duration:1.2s;}
+.bre-ring:nth-child(2){inset:6px;border-right-color:#3B82F6;animation-duration:.9s;animation-direction:reverse;}
+.bre-ring:nth-child(3){inset:13px;border-bottom-color:var(--ac);animation-duration:1.5s;}
+@keyframes breSpin{to{transform:rotate(360deg);}}
+.bre-t{font-family:'Bricolage Grotesque',sans-serif;font-size:.95rem;font-weight:700;margin-bottom:5px;}
+.bre-s{font-size:.76rem;color:var(--m);line-height:1.55;margin-bottom:14px;}
+.bre-scanning{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;}
+.bre-scan-item{
+  font-size:.62rem;background:rgba(255,255,255,.04);
+  border-radius:5px;padding:3px 8px;color:var(--dim);
+  animation:scanPop .3s ease both;
+}
+@keyframes scanPop{from{opacity:0;transform:scale(0.8);}to{opacity:1;transform:scale(1);}}
+
+/* =========================================
+   PARTNER / WHITLABEL SECTION
+========================================= */
+.partner-section{
+  background:var(--s1);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.partner-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:80px;align-items:center;
+  max-width:1200px;margin:0 auto;
+}
+.partner-feat-list{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+  margin-top:28px;
+}
+.pf-card{
+  background:var(--s2);border:1px solid var(--border);
+  border-radius:14px;padding:18px;
+  transition:border-color .25s,transform .25s;cursor:none;
+}
+.pf-card:hover{border-color:rgba(0,200,150,.2);transform:translateY(-3px);}
+.pf-icon{font-size:1.3rem;margin-bottom:10px;}
+.pf-title{font-size:.85rem;font-weight:700;margin-bottom:4px;}
+.pf-desc{font-size:.75rem;color:var(--m);line-height:1.55;}
+
+/* partner visual */
+.partner-visual{position:relative;min-height:480px;}
+.pv-main{
+  background:var(--s2);border:1px solid var(--border);
+  border-radius:20px;padding:26px;
+  width:320px;position:absolute;top:0;left:0;
+  animation:fl1 5s ease-in-out infinite;
+}
+.pv-sub1{
+  background:var(--s2);border:1px solid var(--border);
+  border-radius:16px;padding:20px;
+  width:260px;position:absolute;bottom:60px;right:0;
+  animation:fl2 6s ease-in-out infinite;
+}
+.pv-sub2{
+  background:var(--s2);border:1px solid var(--border);
+  border-radius:14px;padding:16px 18px;
+  width:220px;position:absolute;bottom:-10px;left:20px;
+  animation:fl3 7s ease-in-out infinite;
+}
+@keyframes fl1{0%,100%{transform:translateY(0) rotate(-.5deg);}50%{transform:translateY(-12px) rotate(.5deg);}}
+@keyframes fl2{0%,100%{transform:translateY(0);}50%{transform:translateY(10px);}}
+@keyframes fl3{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}
+
+.pv-label{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--m);margin-bottom:6px;}
+.pv-val{font-family:'Bricolage Grotesque',sans-serif;font-size:1.5rem;font-weight:800;letter-spacing:-.03em;}
+.pv-sub{font-size:.7rem;color:var(--m);margin-top:2px;}
+.pv-row{
+  display:flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,.03);border-radius:9px;
+  padding:9px 12px;margin-top:8px;
+}
+.pv-row .pr-icon{
+  width:32px;height:32px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;
+}
+.pv-row .pr-text .prn{font-size:.8rem;font-weight:600;}
+.pv-row .pr-text .prd{font-size:.68rem;color:var(--m);}
+.pv-row .pr-val{margin-left:auto;font-size:.78rem;font-weight:700;color:var(--em);}
+.em-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(0,200,150,.1);border:1px solid rgba(0,200,150,.22);
+  border-radius:100px;padding:4px 12px;
+  font-size:.68rem;font-weight:700;color:var(--em);
+}
+.blue-pill{
+  background:rgba(37,99,235,.1);border:1px solid rgba(37,99,235,.22);
+  border-radius:100px;padding:4px 12px;
+  font-size:.68rem;font-weight:700;color:#60A5FA;
+}
+
+/* =========================================
+   HOW IT WORKS — animated steps
+========================================= */
+.how-steps{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;position:relative;
+  max-width:1100px;margin:0 auto;
+}
+.how-steps::before{
+  content:'';position:absolute;
+  top:22px;left:calc(12.5% + 16px);right:calc(12.5% + 16px);
+  height:1px;background:linear-gradient(90deg,var(--em),rgba(37,99,235,.4),var(--em));
+}
+.how-step{padding:0 16px;text-align:center;}
+.hs-circle{
+  width:44px;height:44px;border-radius:50%;
+  background:var(--s2);border:1.5px solid var(--em);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:.85rem;font-weight:800;color:var(--em);
+  margin:0 auto 20px;position:relative;z-index:1;
+}
+.hs-circle::after{
+  content:'';position:absolute;inset:-6px;border-radius:50%;
+  background:rgba(0,200,150,.06);
+  animation:circlePulse 3s ease-in-out infinite;
+}
+@keyframes circlePulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.3);opacity:0;}}
+.how-step h3{font-family:'Bricolage Grotesque',sans-serif;font-size:.95rem;font-weight:700;margin-bottom:8px;}
+.how-step p{font-size:.8rem;color:var(--m);line-height:1.6;}
+
+/* =========================================
+   STATS
+========================================= */
+.stats-band{
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:64px;background:var(--s1);
+}
+.stats-grid{
+  max-width:1000px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:40px;text-align:center;
+}
+.stat-num{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:2.8rem;font-weight:800;letter-spacing:-.05em;
+  background:linear-gradient(135deg,var(--t),var(--t2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.stat-unit{font-size:1.5rem;color:var(--em);}
+.stat-lbl{font-size:.78rem;color:var(--m);margin-top:6px;}
+.stat-sub{font-size:.68rem;color:var(--dim);margin-top:2px;}
+
+/* =========================================
+   FEATURES BIG SECTION  
+========================================= */
+.features-big{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:80px;align-items:center;
+  max-width:1200px;margin:0 auto;
+}
+.fb-visual{position:relative;min-height:420px;}
+.fb-card{
+  position:absolute;background:var(--s2);
+  border:1px solid var(--border);border-radius:18px;
+  padding:22px;box-shadow:0 24px 64px rgba(0,0,0,.5);
+}
+.fb-c1{width:300px;top:0;left:0;animation:fl1 5s ease-in-out infinite;}
+.fb-c2{width:260px;bottom:40px;right:0;animation:fl2 6s ease-in-out infinite;}
+.fb-c3{width:240px;bottom:0;left:10px;animation:fl3 7s ease-in-out infinite;}
+
+/* score arc */
+.score-wrap{text-align:center;padding:8px 0;}
+.score-num{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:2.2rem;font-weight:800;
+  background:linear-gradient(135deg,var(--gold),var(--em));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.score-lbl{font-size:.72rem;font-weight:700;color:var(--em);margin-top:3px;}
+
+/* flip card for cibil */
+.flip-wrapper{perspective:1200px;}
+.flip-inner{
+  transform-style:preserve-3d;
+  transition:transform .8s cubic-bezier(.4,0,.2,1);
+  position:relative;width:300px;height:280px;
+}
+.flip-wrapper:hover .flip-inner{transform:rotateY(180deg);}
+.flip-front,.flip-back{
+  position:absolute;inset:0;backface-visibility:hidden;
+  background:var(--s2);border:1px solid var(--border);
+  border-radius:18px;padding:24px;
+}
+.flip-back{
+  transform:rotateY(180deg);
+  background:linear-gradient(135deg,rgba(0,200,150,.07),rgba(37,99,235,.04));
+  border-color:rgba(0,200,150,.25);
+}
+.flip-hint{text-align:center;font-size:.68rem;color:var(--em);margin-top:10px;animation:tagPulse 2s infinite;}
+
+/* =========================================
+   CTA BOTTOM
+========================================= */
+.cta-section{
+  padding:120px 64px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.cta-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 50%,rgba(0,200,150,.06),transparent 70%),
+    radial-gradient(ellipse 40% 30% at 20% 80%,rgba(37,99,235,.05),transparent 60%);
+}
+.cta-section h2{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:clamp(2.5rem,5vw,4.5rem);
+  font-weight:800;letter-spacing:-.05em;line-height:1.02;
+  margin-bottom:20px;position:relative;
+}
+.cta-section>p{color:var(--m);font-size:1.05rem;margin-bottom:44px;position:relative;}
+
+/* =========================================
+   FOOTER
+========================================= */
+footer{
+  padding:56px 64px 36px;
+  border-top:1px solid var(--border);
+}
+.footer-grid{
+  display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;
+  gap:40px;margin-bottom:40px;
+}
+.footer-brand .fb-word{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-weight:800;font-size:1.4rem;letter-spacing:-.04em;
+  margin-bottom:10px;
+}
+.footer-brand .fb-word .e{color:var(--ac);}
+.footer-brand p{font-size:.8rem;color:var(--m);line-height:1.65;max-width:260px;margin-bottom:14px;}
+.footer-brand .fb-reg{font-size:.68rem;color:var(--dim);display:flex;align-items:center;gap:6px;}
+.footer-col h4{
+  font-size:.65rem;font-weight:800;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--m);margin-bottom:14px;
+}
+.footer-col a{
+  display:block;text-decoration:none;color:var(--dim);
+  font-size:.82rem;margin-bottom:9px;transition:color .2s;cursor:none;
+}
+.footer-col a:hover{color:var(--t);}
+.footer-bottom{
+  padding-top:24px;border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:12px;
+}
+.footer-bottom p{font-size:.74rem;color:var(--dim);}
+
+/* =========================================
+   APP SCREEN (SCREEN 3)
+========================================= */
+.app-nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 40px;height:66px;
+  background:var(--s1);border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:100;
+}
+.app-user-block{display:flex;align-items:center;gap:12px;}
+.app-avatar{
+  width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,var(--em),#2563EB);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:.9rem;color:#fff;flex-shrink:0;
+}
+.app-uname{font-family:'Bricolage Grotesque',sans-serif;font-size:.95rem;font-weight:700;}
+.app-usub{font-size:.68rem;color:var(--m);}
+.app-nav-actions{display:flex;align-items:center;gap:8px;}
+.an-btn{
+  background:transparent;border:1px solid var(--border);
+  border-radius:9px;padding:8px 14px;
+  color:var(--m);font-size:.78rem;cursor:none;
+  display:flex;align-items:center;gap:6px;
+  transition:all .2s;
+}
+.an-btn:hover{border-color:rgba(255,255,255,.12);color:var(--t);}
+.an-btn.back{background:rgba(0,200,150,.07);border-color:rgba(0,200,150,.2);color:var(--em);}
+.an-btn.back:hover{background:rgba(0,200,150,.12);}
+
+/* APP LAYOUT */
+.app-body{
+  display:grid;grid-template-columns:1fr 400px;
+  height:calc(100vh - 66px);
+}
+.app-main{overflow-y:auto;padding:28px 36px;background:var(--bg);}
+.app-sidebar{overflow-y:auto;background:var(--s1);border-left:1px solid var(--border);padding:24px 20px;}
+.app-sidebar::-webkit-scrollbar{width:3px;}
+.app-sidebar::-webkit-scrollbar-thumb{background:var(--dim);}
+
+/* app stats bar */
+.app-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px;}
+.as-card{
+  background:var(--s2);border:1px solid var(--border);
+  border-radius:16px;padding:18px;
+  transition:border-color .2s;
+}
+.as-card:hover{border-color:rgba(0,200,150,.15);}
+.as-icon{
+  width:38px;height:38px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;font-size:1rem;margin-bottom:10px;
+}
+.as-lbl{font-size:.62rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--m);}
+.as-val{font-family:'Bricolage Grotesque',sans-serif;font-size:1.4rem;font-weight:800;margin-top:3px;}
+.as-badge{
+  font-size:.6rem;font-weight:800;border-radius:100px;
+  padding:2px 9px;display:inline-flex;align-items:center;gap:3px;margin-top:4px;
+}
+
+.app-form-section{
+  background:var(--s2);border:1px solid var(--border);
+  border-radius:18px;padding:24px;margin-bottom:16px;
+}
+.afs-head{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--border);
+}
+.afs-title{font-family:'Bricolage Grotesque',sans-serif;font-size:.95rem;font-weight:700;}
+.afs-sub{font-size:.7rem;color:var(--m);margin-top:2px;}
+.afs-edit{
+  width:32px;height:32px;border-radius:9px;
+  background:rgba(0,200,150,.08);border:none;
+  color:var(--em);cursor:none;font-size:.9rem;
+  display:flex;align-items:center;justify-content:center;transition:background .2s;
+}
+.afs-edit:hover{background:rgba(0,200,150,.15);}
+
+.submit-area{padding:8px 0 4px;}
+.submit-main{
+  width:100%;padding:15px;border-radius:13px;border:none;
+  background:var(--em);color:#fff;
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:.95rem;
+  cursor:none;display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:transform .2s,box-shadow .2s,background .2s;
+}
+.submit-main:hover{transform:translateY(-1px);box-shadow:0 14px 40px var(--glow-em);background:var(--em2);}
+.submit-soft{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  font-size:.7rem;color:var(--m);margin-top:9px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+@media(max-width:1024px){
+  #main-nav{padding:0 24px;}
+  .apply-layout{grid-template-columns:1fr;}
+  .right-panel{position:static;}
+  .partner-grid,.features-big{grid-template-columns:1fr;}
+  .app-body{grid-template-columns:1fr;height:auto;}
+  .app-sidebar{border-left:none;border-top:1px solid var(--border);}
+}
+@media(max-width:768px){
+  .sec{padding:60px 24px;}
+  .banks-sec{padding:48px 24px;}
+  .stats-band{padding:48px 24px;}
+  .cta-section{padding:80px 24px;}
+  footer{padding:40px 24px 28px;}
+  .products-grid{grid-template-columns:1fr;}
+  .pcard.span2{grid-column:span 1;}
+  .how-steps{grid-template-columns:1fr 1fr;}
+  .how-steps::before{display:none;}
+  .stats-grid{grid-template-columns:1fr 1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .app-stats{grid-template-columns:1fr 1fr;}
+  .fgrid{grid-template-columns:1fr;}
+  .partner-feat-list{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ CURSOR ============ -->
+<div class="csr" id="csr"></div>
+<div class="csr-ring" id="csrr"></div>
+
+<!-- ============ PRELOADER ============ -->
+<div id="pre">
+  <div class="pre-wordmark">
+    <span class="char e-char" style="animation-delay:.05s">e</span>
+    <span class="char" style="animation-delay:.12s">F</span>
+    <span class="char" style="animation-delay:.18s">U</span>
+    <span class="char" style="animation-delay:.24s">N</span>
+    <span class="char" style="animation-delay:.30s">D</span>
+    <span class="char" style="animation-delay:.36s">Z</span>
+    <span class="char" style="animation-delay:.42s">Z</span>
+  </div>
+  <div class="pre-line"></div>
+  <div class="pre-status" id="preStatus">Connecting to 120+ bank partners…</div>
+  <div class="pre-dots"><div class="pre-dot"></div><div class="pre-dot"></div><div class="pre-dot"></div></div>
+</div>
+
+<!-- ============================================================
+     VIEW: LANDING
+============================================================ -->
+<div id="view-landing">
+
+<!-- NAV -->
+<nav id="main-nav">
+  <div class="nav-wordmark"><span class="e">e</span><span class="rest">FUNDZZ</span></div>
+  <div class="nav-links">
+    <a href="#">Home</a>
+    <a href="#loans-section">Loans</a>
+    <a href="#apply-section">Apply</a>
+    <a href="#partner-section">Partners</a>
+    <a href="#">Contact</a>
+    <a href="#" class="nav-login">Log In</a>
+    <a href="#apply-section" class="nav-cta" onclick="scrollToApply(event)">Apply Now →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-mesh"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <div class="hero-tag"><span class="tag-pulse"></span>India's Smartest Loan Platform</div>
+  <h1>Smart Loans.<br/><em>Real Offers. Instant.</em></h1>
+  <p class="hero-sub">eFUNDZZ connects you with 120+ banks & NBFCs in real time. Our BRE engine runs a soft pull — zero CIBIL impact — and shows you genuine pre-approved offers in under 60 seconds.</p>
+  <p class="hero-note">34 integrated lenders · 7–10 fully digital · No documents needed</p>
+  <div class="hero-actions">
+    <a href="#apply-section" class="btn-em" onclick="scrollToApply(event)">
+      <span>⚡</span> Get My Loan Offers
+    </a>
+    <a href="#loans-section" class="btn-outline">Explore Products →</a>
+  </div>
+  <div class="trust-row">
+    <div class="trust-pill"><span class="tp-icon">🏛️</span> RBI Registered</div>
+    <div class="trust-sep"></div>
+    <div class="trust-pill"><span class="tp-icon">🔒</span> 256-bit Encrypted</div>
+    <div class="trust-sep"></div>
+    <div class="trust-pill"><span class="tp-icon">✅</span> Soft Pull Only</div>
+    <div class="trust-sep"></div>
+    <div class="trust-pill"><span class="tp-icon">🚀</span> Offers in 60s</div>
+    <div class="trust-sep"></div>
+    <div class="trust-pill"><span class="tp-icon">🆓</span> Zero Cost to Apply</div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-label">⚡ Live · eFUNDZZ Network</div>
+  <div class="ticker-track">
+    <div class="ticker-item highlight"><span class="ti-dot"></span><span class="ti-name">Personal Loans from 10%</span></div>
+    <div class="ticker-item"><span class="ti-dot"></span>CreditSea · Instant Digital</div>
+    <div class="ticker-item highlight"><span class="ti-dot"></span><span class="ti-name">Soft Pull · Zero CIBIL Impact</span></div>
+    <div class="ticker-item"><span class="ti-dot"></span>InCred · 13.49% p.a.</div>
+    <div class="ticker-item highlight"><span class="ti-dot"></span><span class="ti-name">34 Integrated Bank APIs</span></div>
+    <div class="ticker-item"><span class="ti-dot"></span>Aditya Birla Capital · 12.99%</div>
+    <div class="ticker-item highlight"><span class="ti-dot"></span><span class="ti-name">30+ White-Label Solutions</span></div>
+    <div class="ticker-item"><span class="ti-dot"></span>IDFC First · 10.75% p.a.</div>
+    <div class="ticker-item highlight"><span class="ti-dot"></span><span class="ti-name">Business Loans from ₹5L–50L</span></div>
+    <div class="ticker-item"><span class="ti-dot"></span>Bajaj Finance · Flexible Tenure</div>
+    <div class="ticker-item highlight"><span class="ti-dot"></span><span class="ti-name">Home Loans from 8.5% p.a.</span></div>
+    <div class="ticker-item"><span class="ti-dot"></span>Kotak Mahindra · 11.5%</div>
+    <!-- dup -->
+    <div class="ticker-item highlight"><span class="ti-dot"></span><span class="ti-name">Personal Loans from 10%</span></div>
+    <div class="ticker-item"><span class="ti-dot"></span>CreditSea · Instant Digital</div>
+    <div class="ticker-item highlight"><span class="ti-dot"></span><span class="ti-name">Soft Pull · Zero CIBIL Impact</span></div>
+    <div class="ticker-item"><span class="ti-dot"></span>InCred · 13.49% p.a.</div>
+    <div class="ticker-item highlight"><span class="ti-dot"></span><span class="ti-name">34 Integrated Bank APIs</span></div>
+    <div class="ticker-item"><span class="ti-dot"></span>Aditya Birla Capital · 12.99%</div>
+    <div class="ticker-item highlight"><span class="ti-dot"></span><span class="ti-name">30+ White-Label Solutions</span></div>
+    <div class="ticker-item"><span class="ti-dot"></span>IDFC First · 10.75% p.a.</div>
+    <div class="ticker-item highlight"><span class="ti-dot"></span><span class="ti-name">Business Loans from ₹5L–50L</span></div>
+    <div class="ticker-item"><span class="ti-dot"></span>Bajaj Finance · Flexible Tenure</div>
+    <div class="ticker-item highlight"><span class="ti-dot"></span><span class="ti-name">Home Loans from 8.5% p.a.</span></div>
+    <div class="ticker-item"><span class="ti-dot"></span>Kotak Mahindra · 11.5%</div>
+  </div>
+</div>
+
+<!-- BANK LOGOS — hover reveal -->
+<div class="banks-sec rv">
+  <div class="banks-label">Hover to explore our 120+ lending partners</div>
+  <div class="banks-grid" id="banksGrid">
+    <!-- injected by JS -->
+  </div>
+</div>
+
+<!-- ============ PRODUCTS ============ -->
+<section class="sec" id="loans-section">
+  <div class="sec-inner">
+    <div class="sec-label rv">Our Products</div>
+    <h2 class="sec-h rv">Every loan product,<br/>one platform.</h2>
+    <p class="sec-sub rv">From instant digital personal loans to home and education loans — all with real-time BRE matching, soft pull eligibility, and zero score impact.</p>
+
+    <div class="products-grid">
+      <!-- Personal Loan — featured -->
+      <div class="pcard featured rv" onclick="scrollToApply(event,'personal')">
+        <div class="pc-top">
+          <div class="pc-icon pi-teal">👤</div>
+          <span class="pc-badge badge-digital">⚡ Digital</span>
+        </div>
+        <h3>Personal Loan</h3>
+        <p>34 integrated lenders. 7–10 fully digital no-document approvals. Funds disbursed within hours — directly to your account.</p>
+        <div class="pc-footer">
+          <div class="pc-rate">10% p.a. <span>onwards</span></div>
+          <button class="pc-apply">Apply Now →</button>
+        </div>
+      </div>
+
+      <!-- Credit Card -->
+      <div class="pcard rv" onclick="scrollToApply(event,'card')">
+        <div class="pc-top">
+          <div class="pc-icon pi-blue">💳</div>
+          <span class="pc-badge badge-lead">Lead Form</span>
+        </div>
+        <h3>Credit Card</h3>
+        <p>Top co-branded cards with cashback, rewards & zero annual fee. Soft check eligibility — score stays safe.</p>
+        <div class="pc-footer">
+          <div class="pc-rate">Zero <span>Annual fee</span></div>
+          <button class="pc-apply">Apply Now →</button>
+        </div>
+      </div>
+
+      <!-- Business Loan -->
+      <div class="pcard rv" onclick="scrollToApply(event,'business')">
+        <div class="pc-top">
+          <div class="pc-icon pi-amber">🏢</div>
+          <span class="pc-badge badge-lead">Lead Form</span>
+        </div>
+        <h3>Business Loan</h3>
+        <p>Growth capital for SMEs, startups & self-employed. Quick sanction with minimal documentation and competitive rates.</p>
+        <div class="pc-footer">
+          <div class="pc-rate">11% p.a. <span>onwards</span></div>
+          <button class="pc-apply">Apply Now →</button>
+        </div>
+      </div>
+
+      <!-- Education Loan -->
+      <div class="pcard rv" onclick="scrollToApply(event,'education')">
+        <div class="pc-top">
+          <div class="pc-icon pi-cyan">🎓</div>
+          <span class="pc-badge badge-lead">Lead Form</span>
+        </div>
+        <h3>Education Loan</h3>
+        <p>Fund your future — domestic & overseas. Moratorium period, flexible repayment, and no-collateral options available.</p>
+        <div class="pc-footer">
+          <div class="pc-rate">9% p.a. <span>onwards</span></div>
+          <button class="pc-apply">Apply Now →</button>
+        </div>
+      </div>
+
+      <!-- Loan vs MF -->
+      <div class="pcard rv" onclick="scrollToApply(event,'mf')">
+        <div class="pc-top">
+          <div class="pc-icon pi-violet">📊</div>
+          <span class="pc-badge badge-lead">Lead Form</span>
+        </div>
+        <h3>Loan Against Mutual Funds</h3>
+        <p>Unlock liquidity against your MF portfolio without redeeming investments. Keep compounding, access cash now.</p>
+        <div class="pc-footer">
+          <div class="pc-rate">9.5% p.a. <span>onwards</span></div>
+          <button class="pc-apply">Apply Now →</button>
+        </div>
+      </div>
+
+      <!-- Home Loan -->
+      <div class="pcard rv" onclick="scrollToApply(event,'home')">
+        <div class="pc-top">
+          <div class="pc-icon pi-rose">🏠</div>
+          <span class="pc-badge badge-lead">Lead Form</span>
+        </div>
+        <h3>Home Loan</h3>
+        <p>Buy, build or renovate with competitive rates from 20+ housing finance partners. Doorstep processing available.</p>
+        <div class="pc-footer">
+          <div class="pc-rate">8.5% p.a. <span>onwards</span></div>
+          <button class="pc-apply">Apply Now →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOAN APPLICATION FORM ============ -->
+<section class="sec" id="apply-section" style="background:var(--s1);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="sec-inner">
+    <div class="sec-label rv">Apply in 4 Steps</div>
+    <h2 class="sec-h rv">Get your real offers now</h2>
+    <p class="sec-sub rv">Fill in your details below. Our BRE runs a <strong style="color:var(--em)">soft pull</strong> across 34 lenders — zero impact on your CIBIL score.</p>
+
+    <div class="apply-layout rv">
+      <!-- LEFT: FORM -->
+      <div>
+        <!-- Step Indicator -->
+        <div class="step-track" id="stepTrack">
+          <div class="step-item">
+            <div class="step-circle active" id="sc1">1</div>
+            <div class="step-lbl">Product</div>
+            <div class="step-line" id="sl1"></div>
+          </div>
+          <div class="step-item">
+            <div class="step-circle" id="sc2">2</div>
+            <div class="step-lbl">Mobile</div>
+            <div class="step-line" id="sl2"></div>
+          </div>
+          <div class="step-item">
+            <div class="step-circle" id="sc3">3</div>
+            <div class="step-lbl">Profile</div>
+            <div class="step-line" id="sl3"></div>
+          </div>
+          <div class="step-item" style="flex:0 0 auto;">
+            <div class="step-circle" id="sc4">4</div>
+            <div class="step-lbl">Offers</div>
+          </div>
+        </div>
+
+        <!-- PANEL 1: Product -->
+        <div class="form-panel" id="fp1">
+          <div class="fp-head">
+            <div class="fp-num">1</div>
+            <div><div class="fp-title">Select Loan Product</div><div class="fp-sub">Which financial product are you looking for?</div></div>
+          </div>
+          <div class="prod-chips" id="prodChips">
+            <div class="prod-chip sel" onclick="selProd(this,'personal')"><span class="pc-e">👤</span> Personal Loan</div>
+            <div class="prod-chip" onclick="selProd(this,'card')"><span class="pc-e">💳</span> Credit Card</div>
+            <div class="prod-chip" onclick="selProd(this,'business')"><span class="pc-e">🏢</span> Business Loan</div>
+            <div class="prod-chip" onclick="selProd(this,'home')"><span class="pc-e">🏠</span> Home Loan</div>
+            <div class="prod-chip" onclick="selProd(this,'education')"><span class="pc-e">🎓</span> Education Loan</div>
+            <div class="prod-chip" onclick="selProd(this,'mf')"><span class="pc-e">📊</span> Loan vs MF</div>
+          </div>
+          <div class="fgrid c3" style="margin-bottom:16px;">
+            <div class="field"><label>Loan Amount</label><input type="text" id="f1amt" placeholder="e.g. 5,00,000"/></div>
+            <div class="field"><label>Purpose</label>
+              <select id="f1purpose">
+                <option value="">Select purpose</option>
+                <option>Medical Emergency</option><option>Home Renovation</option>
+                <option>Wedding</option><option>Travel</option>
+                <option>Education</option><option>Debt Consolidation</option>
+                <option>Business</option><option>Others</option>
+              </select>
+            </div>
+            <div class="field"><label>Preferred Tenure</label>
+              <select id="f1tenure">
+                <option value="">Select tenure</option>
+                <option>12 Months</option><option>24 Months</option>
+                <option>36 Months</option><option>48 Months</option>
+                <option>60 Months</option><option>72 Months</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-nav">
+            <button class="btn-next" onclick="goFormStep(2)">Continue <span>→</span></button>
+          </div>
+        </div>
+
+        <!-- PANEL 2: Mobile + OTP -->
+        <div class="form-panel hidden" id="fp2">
+          <div class="fp-head">
+            <div class="fp-num">2</div>
+            <div><div class="fp-title">Verify Your Mobile</div><div class="fp-sub">Quick OTP verification — takes 30 seconds</div></div>
+          </div>
+          <div id="fp2-phone">
+            <div class="fgrid c1" style="margin-bottom:14px;">
+              <div class="field">
+                <label>Mobile Number</label>
+                <div class="phone-wrap">
+                  <div class="flag-btn">🇮🇳 +91</div>
+                  <input type="tel" id="f2phone" placeholder="10-digit mobile number" maxlength="10" style="flex:1;"/>
+                </div>
+              </div>
+            </div>
+            <div class="form-nav">
+              <button class="btn-back" onclick="goFormStep(1)">← Back</button>
+              <button class="btn-next" onclick="sendOTP()">Send OTP <span>→</span></button>
+            </div>
+          </div>
+          <div id="fp2-otp" style="display:none;">
+            <div class="field" style="margin-bottom:16px;">
+              <label>Enter OTP sent to <span id="otpPhoneLabel" style="color:var(--em)"></span></label>
+              <div class="otp-row">
+                <input type="text" class="otp-b" maxlength="1" oninput="otpNav(this,null,1)"/>
+                <input type="text" class="otp-b" maxlength="1" oninput="otpNav(this,0,2)"/>
+                <input type="text" class="otp-b" maxlength="1" oninput="otpNav(this,1,3)"/>
+                <input type="text" class="otp-b" maxlength="1" oninput="otpNav(this,2,null)"/>
+              </div>
+            </div>
+            <div class="form-nav">
+              <button class="btn-next" onclick="verifyOTP()">Verify & Continue <span>→</span></button>
+            </div>
+            <p style="text-align:center;font-size:.75rem;color:var(--m);margin-top:12px;">
+              Didn't receive? <button onclick="resendOTP()" style="background:none;border:none;color:var(--em);font-weight:700;cursor:none;">Resend OTP</button>
+            </p>
+          </div>
+        </div>
+
+        <!-- PANEL 3: Personal Profile -->
+        <div class="form-panel hidden" id="fp3">
+          <div class="fp-head">
+            <div class="fp-num">3</div>
+            <div><div class="fp-title">Your Profile</div><div class="fp-sub">Minimal fields — BRE will do the rest</div></div>
+          </div>
+          <div class="fgrid" style="margin-bottom:14px;">
+            <div class="field"><label>Full Name</label><input type="text" id="f3name" placeholder="As per PAN card"/></div>
+            <div class="field"><label>PAN Number</label><input type="text" id="f3pan" placeholder="ABCDE1234F" maxlength="10"/></div>
+            <div class="field"><label>Date of Birth</label><input type="text" id="f3dob" placeholder="DD/MM/YYYY"/></div>
+            <div class="field"><label>Gender</label>
+              <select><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select>
+            </div>
+            <div class="field"><label>Employment Type</label>
+              <select id="f3emp">
+                <option value="">Select type</option>
+                <option>Salaried</option><option>Self Employed</option>
+                <option>Business Owner</option><option>Freelancer</option>
+              </select>
+            </div>
+            <div class="field"><label>Monthly Income (₹)</label><input type="text" id="f3income" placeholder="e.g. 50000"/></div>
+            <div class="field"><label>Pincode</label><input type="text" id="f3pin" placeholder="6-digit pincode" maxlength="6"/></div>
+            <div class="field"><label>Email Address</label><input type="email" id="f3email" placeholder="your@email.com"/></div>
+          </div>
+          <div class="soft-note">
+            <div class="sn-pulse"></div>
+            <span>We use a <strong style="color:var(--em)">soft pull only</strong> — checking your eligibility has zero impact on your CIBIL score.</span>
+          </div>
+          <div class="form-nav" style="margin-top:16px;">
+            <button class="btn-back" onclick="goFormStep(2)">← Back</button>
+            <button class="btn-next" onclick="runBRE()">🚀 Find My Offers</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Loan Slider + Offers -->
+      <div class="right-panel">
+        <!-- Loan slider card -->
+        <div class="slider-card">
+          <div class="sc-head">Slide to choose amount</div>
+          <div class="sc-input-row">
+            <div class="sc-amount" id="sliderAmt">₹5,00,000</div>
+            <input class="sc-inline-input" id="sliderBox" value="500000" oninput="syncLoanSlider(this.value)"/>
+          </div>
+          <div class="sc-words" id="sliderWords">Five Lakh Rupees</div>
+          <input type="range" class="slider-input" id="loanRange" min="1000" max="5000000" value="500000" oninput="updateSlider(this.value)"/>
+          <div class="sc-minmax"><span>₹1K</span><span>₹50L</span></div>
+        </div>
+
+        <!-- Offers panel -->
+        <div class="offers-wrap">
+          <div class="offers-header">
+            <div class="oh-title">Bank Offers</div>
+            <div class="oh-count" id="offerCount">Waiting…</div>
+          </div>
+          <div class="offers-list" id="offersList">
+            <div style="padding:40px 16px;text-align:center;color:var(--m);">
+              <div style="font-size:2rem;margin-bottom:12px;">📋</div>
+              <div style="font-size:.85rem;line-height:1.6;">Complete the form on the left to see your personalized bank offers. We'll scan 34 lenders in real time.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PARTNER / WHITE-LABEL ============ -->
+<section class="sec partner-section" id="partner-section">
+  <div class="sec-inner">
+    <div class="partner-grid">
+      <div class="rv2">
+        <div class="sec-label">Partner Portal & White Label</div>
+        <h2 class="sec-h">Power your fintech<br/>with eFUNDZZ.</h2>
+        <p style="color:var(--m);font-size:.92rem;line-height:1.75;margin-bottom:8px;">We're not just a loan platform — we're a full fintech infrastructure provider. Our white-label stack powers 30+ products, with a built-in CRM, partner portal, API marketplace, and real-time analytics — all at the lowest cost in the industry.</p>
+
+        <div class="partner-feat-list">
+          <div class="pf-card">
+            <div class="pf-icon">🏗️</div>
+            <div class="pf-title">30+ White-Label Products</div>
+            <div class="pf-desc">Fully branded loan products, credit cards, insurance & more. Deploy in days, not months.</div>
+          </div>
+          <div class="pf-card">
+            <div class="pf-icon">🤝</div>
+            <div class="pf-title">Partner Portal</div>
+            <div class="pf-desc">Real-time lead tracking, application status, commissions and performance analytics.</div>
+          </div>
+          <div class="pf-card">
+            <div class="pf-icon">🧠</div>
+            <div class="pf-title">Inbuilt CRM</div>
+            <div class="pf-desc">Track every lead and application. Automate follow-ups, assign agents, monitor conversions.</div>
+          </div>
+          <div class="pf-card">
+            <div class="pf-icon">🔌</div>
+            <div class="pf-title">API Marketplace</div>
+            <div class="pf-desc">Production-ready APIs at the lowest cost. Credit bureau, KYC, disbursement & more — plug and play.</div>
+          </div>
+          <div class="pf-card">
+            <div class="pf-icon">📊</div>
+            <div class="pf-title">Leads & Applications</div>
+            <div class="pf-desc">End-to-end pipeline visibility. Monitor leads, approvals, disbursals and rejections in one dashboard.</div>
+          </div>
+          <div class="pf-card">
+            <div class="pf-icon">💸</div>
+            <div class="pf-title">Lowest Cost Stack</div>
+            <div class="pf-desc">Industry's most competitive pricing. Transparent API costs with no hidden fees — built to scale with you.</div>
+          </div>
+        </div>
+
+        <div style="margin-top:28px;display:flex;gap:12px;">
+          <a href="#" class="btn-em">Become a Partner →</a>
+          <a href="#" class="btn-outline">View API Docs</a>
+        </div>
+      </div>
+
+      <div class="partner-visual rv3">
+        <div class="pv-main">
+          <div class="pv-label">Partner Dashboard</div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;">
+            <div>
+              <div class="pv-val" style="color:var(--em)">₹4.2 Cr</div>
+              <div class="pv-sub">Total disbursals this month</div>
+            </div>
+            <div class="em-pill">+28% MoM</div>
+          </div>
+          <div class="pv-row">
+            <div class="pr-icon" style="background:rgba(0,200,150,.1);">📋</div>
+            <div class="pr-text"><div class="prn">Total Leads</div><div class="prd">This month</div></div>
+            <div class="pr-val">2,840</div>
+          </div>
+          <div class="pv-row">
+            <div class="pr-icon" style="background:rgba(37,99,235,.1);">✅</div>
+            <div class="pr-text"><div class="prn">Applications</div><div class="prd">Submitted</div></div>
+            <div class="pr-val" style="color:#60A5FA;">1,190</div>
+          </div>
+          <div class="pv-row">
+            <div class="pr-icon" style="background:rgba(245,158,11,.1);">💰</div>
+            <div class="pr-text"><div class="prn">Commission Earned</div><div class="prd">Pending payout</div></div>
+            <div class="pr-val" style="color:var(--gold);">₹3.6L</div>
+          </div>
+        </div>
+
+        <div class="pv-sub1">
+          <div class="pv-label">White-Label Products</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">
+            <div class="em-pill">Personal Loan</div>
+            <div class="blue-pill">Credit Card</div>
+            <div class="em-pill">Business Loan</div>
+            <div class="blue-pill">Home Loan</div>
+            <div class="em-pill">Insurance</div>
+            <span style="font-size:.68rem;color:var(--m);padding:4px;">+26 more</span>
+          </div>
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+            <div style="font-size:.7rem;color:var(--m);">API Cost per call</div>
+            <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:1.2rem;font-weight:800;color:var(--t);margin-top:3px;">₹0.8 – ₹2.5</div>
+            <div style="font-size:.65rem;color:var(--em);">Industry's lowest pricing</div>
+          </div>
+        </div>
+
+        <div class="pv-sub2">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="width:30px;height:30px;border-radius:9px;background:rgba(0,200,150,.12);display:flex;align-items:center;justify-content:center;font-size:.85rem;">🧠</div>
+            <div>
+              <div style="font-size:.78rem;font-weight:700;">CRM Active</div>
+              <div style="font-size:.65rem;color:var(--em);">340 leads in pipeline</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BRE / CIBIL SECTION ============ -->
+<section class="sec rv">
+  <div class="sec-inner">
+    <div class="features-big">
+      <div class="rv2">
+        <div class="sec-label">Real-Time BRE Engine</div>
+        <h2 class="sec-h">34 banks checked.<br/>Your score: untouched.</h2>
+        <p style="color:var(--m);font-size:.92rem;line-height:1.75;margin-bottom:14px;">Our proprietary Business Rule Engine connects to 34 bank APIs simultaneously. You get genuine pre-approved offers — not leads, not callbacks — actual numbers.</p>
+        <p style="color:var(--m);font-size:.92rem;line-height:1.75;margin-bottom:24px;">Every single eligibility check uses a <strong style="color:var(--em)">soft pull</strong> from Equifax and CRIF. Zero hard enquiry. Ever. You can check as many times as you like.</p>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:28px;">
+          <div style="display:flex;align-items:flex-start;gap:12px;font-size:.87rem;line-height:1.55;">
+            <div style="width:22px;height:22px;border-radius:7px;background:rgba(0,200,150,.12);display:flex;align-items:center;justify-content:center;color:var(--em);font-size:.7rem;flex-shrink:0;margin-top:2px;">✦</div>
+            <div>Offers displayed in <strong style="color:var(--t)">under 60 seconds</strong> from form submission</div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:12px;font-size:.87rem;line-height:1.55;">
+            <div style="width:22px;height:22px;border-radius:7px;background:rgba(0,200,150,.12);display:flex;align-items:center;justify-content:center;color:var(--em);font-size:.7rem;flex-shrink:0;margin-top:2px;">✦</div>
+            <div>7–10 lenders offer <strong style="color:var(--t)">fully digital approval</strong> — no documents, no branch visit</div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:12px;font-size:.87rem;line-height:1.55;">
+            <div style="width:22px;height:22px;border-radius:7px;background:rgba(0,200,150,.12);display:flex;align-items:center;justify-content:center;color:var(--em);font-size:.7rem;flex-shrink:0;margin-top:2px;">✦</div>
+            <div>Bureau-grade data from <strong style="color:var(--t)">Equifax & CRIF</strong></div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:12px;font-size:.87rem;line-height:1.55;">
+            <div style="width:22px;height:22px;border-radius:7px;background:rgba(0,200,150,.12);display:flex;align-items:center;justify-content:center;color:var(--em);font-size:.7rem;flex-shrink:0;margin-top:2px;">✦</div>
+            <div>Personalised improvement tips after every check</div>
+          </div>
+        </div>
+        <a href="#apply-section" class="btn-em" onclick="scrollToApply(event)">Check My Eligibility Free →</a>
+      </div>
+
+      <div class="fb-visual rv3">
+        <!-- CIBIL flip card -->
+        <div class="flip-wrapper fb-c1" style="position:absolute;top:0;left:0;">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="pv-label">Your CIBIL Score</div>
+              <div class="score-wrap">
+                <svg width="190" height="110" viewBox="0 0 200 120" style="display:block;margin:0 auto 8px;">
+                  <path d="M20 110 A80 80 0 0 1 180 110" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="12" stroke-linecap="round"/>
+                  <path d="M20 110 A80 80 0 0 1 180 110" fill="none" stroke="url(#scg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="52"/>
+                  <defs><linearGradient id="scg" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#F59E0B"/><stop offset="50%" stop-color="#00C896"/><stop offset="100%" stop-color="#2563EB"/></linearGradient></defs>
+                  <text x="100" y="108" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="33" font-weight="800" fill="url(#scg)">762</text>
+                </svg>
+                <div class="score-lbl">GOOD — Top 28% India</div>
+              </div>
+              <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);">
+                <div class="em-pill" style="width:100%;justify-content:center;">🛡️ Soft pull · Score always safe</div>
+              </div>
+            </div>
+            <div class="flip-back">
+              <div style="font-size:.62rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--em);margin-bottom:14px;">Score Factors</div>
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:.78rem;margin-bottom:5px;"><span style="color:var(--m)">Payment History</span><span style="color:var(--em);font-weight:700">Excellent</span></div>
+                  <div style="height:3px;background:rgba(255,255,255,.06);border-radius:3px;"><div style="width:92%;height:100%;background:var(--em);border-radius:3px;"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:.78rem;margin-bottom:5px;"><span style="color:var(--m)">Credit Utilisation</span><span style="color:var(--gold);font-weight:700">32%</span></div>
+                  <div style="height:3px;background:rgba(255,255,255,.06);border-radius:3px;"><div style="width:32%;height:100%;background:var(--gold);border-radius:3px;"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:.78rem;margin-bottom:5px;"><span style="color:var(--m)">Credit Age</span><span style="color:#60A5FA;font-weight:700">4 Years</span></div>
+                  <div style="height:3px;background:rgba(255,255,255,.06);border-radius:3px;"><div style="width:65%;height:100%;background:#60A5FA;border-radius:3px;"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:.78rem;margin-bottom:5px;"><span style="color:var(--m)">Hard Enquiries</span><span style="color:var(--em);font-weight:700">0 (Soft only)</span></div>
+                  <div style="height:3px;background:rgba(255,255,255,.06);border-radius:3px;"><div style="width:100%;height:100%;background:var(--em);border-radius:3px;"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="flip-hint">✦ Hover to see breakdown</div>
+        </div>
+
+        <div class="fb-card fb-c2" style="position:absolute;bottom:60px;right:0;width:250px;">
+          <div class="pv-label">Pre-approved · InCred</div>
+          <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:1.5rem;font-weight:800;color:var(--em);margin-bottom:4px;">₹3,50,000</div>
+          <div style="font-size:.7rem;color:var(--m);margin-bottom:12px;">10.5% p.a. · ⚡ Digital</div>
+          <div class="em-pill" style="width:100%;justify-content:center;">No document needed</div>
+        </div>
+
+        <div class="fb-card fb-c3" style="position:absolute;bottom:-10px;left:10px;width:220px;padding:16px 18px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:34px;height:34px;border-radius:10px;background:rgba(0,200,150,.1);display:flex;align-items:center;justify-content:center;font-size:.95rem;">⚙️</div>
+            <div>
+              <div style="font-size:.8rem;font-weight:700;">BRE matched</div>
+              <div style="font-size:.68rem;color:var(--em);">34 banks · 60s scan</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="sec rv" style="background:var(--s1);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="sec-inner">
+    <div class="sec-label" style="text-align:center;">How It Works</div>
+    <h2 class="sec-h" style="text-align:center;margin-bottom:10px;">Loan offers in 60 seconds</h2>
+    <p class="sec-sub" style="margin-bottom:56px;">Four steps. No paperwork. No branch visits. No score impact.</p>
+    <div class="how-steps rv">
+      <div class="how-step">
+        <div class="hs-circle">01</div>
+        <h3>Pick a Product</h3>
+        <p>Choose from personal loan, business loan, credit card, home loan, education loan or loan against MF.</p>
+      </div>
+      <div class="how-step">
+        <div class="hs-circle">02</div>
+        <h3>Verify Mobile</h3>
+        <p>Enter your number and verify with OTP. Secure, instant, no app download needed.</p>
+      </div>
+      <div class="how-step">
+        <div class="hs-circle">03</div>
+        <h3>Share Quick Profile</h3>
+        <p>Minimal fields — income, PAN, pincode. Our BRE runs soft checks across 34 integrated lenders.</p>
+      </div>
+      <div class="how-step">
+        <div class="hs-circle">04</div>
+        <h3>See Real Offers</h3>
+        <p>Personalized pre-approved offers with actual rates. Apply with one click — zero CIBIL impact, always.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-band">
+  <div class="stats-grid rv">
+    <div>
+      <div class="stat-num"><span data-target="120">0</span><span class="stat-unit">+</span></div>
+      <div class="stat-lbl">Bank & NBFC Partners</div>
+      <div class="stat-sub">Across India</div>
+    </div>
+    <div>
+      <div class="stat-num"><span data-target="34">0</span><span class="stat-unit">+</span></div>
+      <div class="stat-lbl">Integrated Lenders</div>
+      <div class="stat-sub">Real-time BRE connected</div>
+    </div>
+    <div>
+      <div class="stat-num"><span data-target="30">0</span><span class="stat-unit">+</span></div>
+      <div class="stat-lbl">White-Label Solutions</div>
+      <div class="stat-sub">Deployed & live</div>
+    </div>
+    <div>
+      <div class="stat-num"><span data-target="15">0</span><span class="stat-unit">K+</span></div>
+      <div class="stat-lbl">Happy Borrowers</div>
+      <div class="stat-sub">Across products</div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-bg"></div>
+  <div class="sec-label rv" style="text-align:center;">Start Free — Zero Cost</div>
+  <h2 class="rv">Unlock Your Financial<br/>Freedom with eFUNDZZ</h2>
+  <p class="rv">Join 15,000+ Indians who found smarter, faster loans — with zero credit score impact.</p>
+  <div class="hero-actions rv">
+    <a href="#apply-section" class="btn-em" onclick="scrollToApply(event)">⚡ Apply for Personal Loan</a>
+    <a href="#partner-section" class="btn-outline">Become a Partner →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="fb-word"><span class="e">e</span>FUNDZZ</div>
+      <p>India's smart loan aggregator — connecting borrowers with 120+ bank & NBFC partners via real-time BRE technology.</p>
+      <div class="fb-reg">🏛️ RBI Registered Partner Platform · ISO 27001 · NPCI Certified</div>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <a href="#">Personal Loan</a>
+      <a href="#">Credit Card</a>
+      <a href="#">Business Loan</a>
+      <a href="#">Home Loan</a>
+      <a href="#">Education Loan</a>
+      <a href="#">Loan vs MF</a>
+    </div>
+    <div class="footer-col">
+      <h4>Partners</h4>
+      <a href="#">Partner Portal</a>
+      <a href="#">White Label</a>
+      <a href="#">API Marketplace</a>
+      <a href="#">CRM Platform</a>
+      <a href="#">Become a Partner</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About Us</a>
+      <a href="#">Careers</a>
+      <a href="#">Contact</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms & Conditions</a>
+      <a href="#">Grievance Redressal</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 eFUNDZZ Financial Services Pvt. Ltd. All rights reserved.</p>
+    <p>Made with ❤️ in India</p>
+  </div>
+</footer>
+
+</div><!-- /view-landing -->
+
+<!-- ============================================================
+     VIEW: APP (Screen 3 — Full Application)
+============================================================ -->
+<div id="view-app">
+  <div class="app-nav">
+    <div style="display:flex;align-items:center;gap:20px;">
+      <div class="nav-wordmark"><span class="e">e</span><span class="rest">FUNDZZ</span></div>
+      <div style="width:1px;height:22px;background:var(--border);"></div>
+      <div class="app-user-block">
+        <div class="app-avatar" id="appAvatar">P</div>
+        <div>
+          <div class="app-uname" id="appName">PAILA DHANUNJAY</div>
+          <div class="app-usub" id="appSub">Personal Loan Application</div>
+        </div>
+      </div>
+    </div>
+    <div class="app-nav-actions">
+      <button class="an-btn">📋 Applications</button>
+      <button class="an-btn">📊 Dashboard</button>
+      <button class="an-btn back" onclick="backToLanding()">← Back to Home</button>
+    </div>
+  </div>
+
+  <div class="app-body">
+    <!-- MAIN FORM -->
+    <div class="app-main">
+      <div class="app-stats">
+        <div class="as-card">
+          <div class="as-icon" style="background:rgba(0,200,150,.1);">💰</div>
+          <div class="as-lbl">Monthly Salary</div>
+          <div class="as-val">₹45,000</div>
+          <div class="as-badge" style="background:rgba(0,200,150,.1);color:var(--em);">Salaried</div>
+        </div>
+        <div class="as-card">
+          <div class="as-icon" style="background:rgba(37,99,235,.1);">📊</div>
+          <div class="as-lbl">CIBIL Score</div>
+          <div class="as-val" style="color:var(--em);">782</div>
+          <div class="as-badge" style="background:rgba(0,200,150,.1);color:var(--em);">✦ Excellent</div>
+        </div>
+        <div class="as-card">
+          <div class="as-icon" style="background:rgba(245,158,11,.1);">🏦</div>
+          <div class="as-lbl">Annual Salary</div>
+          <div class="as-val">₹5,40,000</div>
+          <div class="as-badge" style="background:rgba(245,158,11,.1);color:var(--gold);">Pre-approved</div>
+        </div>
+      </div>
+
+      <!-- Personal Details -->
+      <div class="app-form-section">
+        <div class="afs-head">
+          <div><div class="afs-title">Personal Details</div><div class="afs-sub">Your basic KYC information</div></div>
+          <button class="afs-edit">✏️</button>
+        </div>
+        <div class="fgrid">
+          <div class="field"><label>PAN Number</label><input type="text" value="GHKPP5108M"/></div>
+          <div class="field"><label>Date of Birth</label><input type="text" value="2000-09-08"/></div>
+          <div class="field"><label>Gender</label><select><option>MALE</option><option>FEMALE</option></select></div>
+          <div class="field"><label>Total Existing EMI</label><input type="text" value="1000"/></div>
+          <div class="field"><label>Marital Status</label><select><option>Single</option><option>Married</option></select></div>
+          <div class="field"><label>Residence Type</label><select><option>Owned</option><option>Rented</option><option>Company Provided</option></select></div>
+          <div class="field"><label>Phone</label><input type="tel" value="+91 6281668227"/></div>
+          <div class="field"><label>Email</label><input type="email" value="dhanunjay@gmail.com"/></div>
+        </div>
+        <div class="fgrid c1" style="margin-top:12px;">
+          <div class="field"><label>Current Address</label><input type="text" value="6-49/1 Ramalayam Street, 521104, AP"/></div>
+          <div class="field"><label>Permanent Address</label><input type="text" value="6-49/1 Ramalayam Street, 521104, AP"/></div>
+        </div>
+      </div>
+
+      <!-- Professional -->
+      <div class="app-form-section">
+        <div class="afs-head">
+          <div><div class="afs-title">Professional Details</div><div class="afs-sub">Employment & income information</div></div>
+          <button class="afs-edit">✏️</button>
+        </div>
+        <div class="fgrid">
+          <div class="field"><label>Monthly Net Salary</label><input type="text" value="45000"/></div>
+          <div class="field"><label>Salary Mode</label><select><option>Netbanking</option><option>Cash</option></select></div>
+          <div class="field"><label>Company Type</label><select><option>Private Limited</option><option>Public Limited</option><option>Government</option></select></div>
+          <div class="field"><label>Company Pincode</label><input type="text" value="560102"/></div>
+          <div class="field"><label>Company Name</label><input type="text" value="PURVIEW TECHNICAL SERVICES PVT LTD"/></div>
+          <div class="field"><label>Company City</label><input type="text" value="Hyderabad"/></div>
+          <div class="field"><label>Total Experience</label><select><option>3 Years</option><option>1 Year</option></select></div>
+          <div class="field"><label>Experience (Months)</label><select><option>0 Months</option><option>6 Months</option></select></div>
+          <div class="field"><label>Current Exp (Years)</label><select><option>1 Year</option><option>2 Years</option></select></div>
+          <div class="field"><label>Current Exp (Months)</label><select><option>6 Months</option><option>0 Months</option></select></div>
+        </div>
+        <div class="fgrid c1" style="margin-top:12px;">
+          <div class="field"><label>Official Email</label><input type="email" value="dhanunjay123@company.com"/></div>
+        </div>
+      </div>
+
+      <div class="submit-area">
+        <button class="submit-main" onclick="appRunBRE()">🚀 Get My Loan Offers</button>
+        <div class="submit-soft">
+          <div class="sn-pulse"></div>
+          Soft pull only — zero impact on your CIBIL score, guaranteed
+        </div>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="app-sidebar">
+      <div class="slider-card" style="margin-bottom:16px;">
+        <div class="sc-head">Slide to choose amount</div>
+        <div class="sc-input-row">
+          <div class="sc-amount" id="appSliderAmt">₹1,58,000</div>
+          <input class="sc-inline-input" id="appSliderBox" value="158000" oninput="syncAppSlider(this.value)"/>
+        </div>
+        <div class="sc-words" id="appSliderWords">One Lakh Fifty Eight Thousand Rupees</div>
+        <input type="range" class="slider-input" id="appLoanRange" min="1000" max="5000000" value="158000" oninput="updateAppSlider(this.value)"/>
+        <div class="sc-minmax"><span>₹1K</span><span>₹50L</span></div>
+      </div>
+
+      <div class="offers-wrap">
+        <div class="offers-header">
+          <div class="oh-title">Bank Offers</div>
+          <div class="oh-count" id="appOfferCount">7 Matched</div>
+        </div>
+        <div class="offers-list" id="appOffersList">
+          <!-- Initial offers -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /view-app -->
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+/* ---- CURSOR ---- */
+const csr=document.getElementById('csr'),csrr=document.getElementById('csrr');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  csr.style.left=mx+'px';csr.style.top=my+'px';
+});
+(function loop(){
+  rx+=(mx-rx)*.1;ry+=(my-ry)*.1;
+  csrr.style.left=rx+'px';csrr.style.top=ry+'px';
+  requestAnimationFrame(loop);
+})();
+document.querySelectorAll('a,button,[onclick],.prod-chip,.bank-pill,.pcard,.offer-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{csr.classList.add('expand');csrr.classList.add('expand');});
+  el.addEventListener('mouseleave',()=>{csr.classList.remove('expand');csrr.classList.remove('expand');});
+});
+
+/* ---- PRELOADER ---- */
+const preEl=document.getElementById('pre');
+const preStatuses=['Connecting to 120+ bank partners…','Loading BRE engine…','Fetching real-time rates…','Securing your session…','Ready ✦'];
+let psi=0;
+const psInterval=setInterval(()=>{
+  psi++;
+  if(psi<preStatuses.length) document.getElementById('preStatus').textContent=preStatuses[psi];
+},480);
+setTimeout(()=>{
+  clearInterval(psInterval);
+  preEl.classList.add('out');
+  setTimeout(()=>{
+    preEl.style.display='none';
+    document.getElementById('view-landing').classList.add('show');
+  },700);
+},2600);
+
+/* ---- SCROLL REVEAL ---- */
+const rvObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('vi'),60);});
+},{threshold:.08});
+document.querySelectorAll('.rv,.rv2,.rv3').forEach(el=>rvObs.observe(el));
+
+/* ---- FEATURE CARD GLOW ---- */
+document.querySelectorAll('.pcard').forEach(c=>{
+  c.addEventListener('mousemove',e=>{
+    const r=c.getBoundingClientRect();
+    c.style.setProperty('--mx',(e.clientX-r.left)+'px');
+    c.style.setProperty('--my',(e.clientY-r.top)+'px');
+  });
+});
+
+/* ---- BANK LOGOS ---- */
+const banks=[
+  {n:'HDFC Bank',c:'#0058A8',t:'#fff',digital:true},
+  {n:'ICICI Bank',c:'#B31C30',t:'#fff',digital:true},
+  {n:'SBI',c:'#1A4E8C',t:'#fff',digital:false},
+  {n:'Axis Bank',c:'#800000',t:'#fff',digital:true},
+  {n:'CreditSea',c:'#0EA5E9',t:'#fff',digital:true},
+  {n:'InCred',c:'#FF6D00',t:'#fff',digital:true},
+  {n:'Bajaj Finance',c:'#003087',t:'#fff',digital:false},
+  {n:'Aditya Birla',c:'#E31837',t:'#fff',digital:true},
+  {n:'L&T Finance',c:'#005F8E',t:'#fff',digital:false},
+  {n:'Poonawalla',c:'#4CAF50',t:'#fff',digital:true},
+  {n:'Kotak Mahindra',c:'#D62C3B',t:'#fff',digital:true},
+  {n:'Indusind',c:'#1E3A5F',t:'#fff',digital:false},
+  {n:'IDFC First',c:'#6B21A8',t:'#fff',digital:true},
+  {n:'Yes Bank',c:'#003087',t:'#fff',digital:false},
+  {n:'Faircent',c:'#1D4ED8',t:'#fff',digital:true},
+  {n:'Tata Capital',c:'#003087',t:'#fff',digital:false},
+  {n:'IIFL Finance',c:'#FF5722',t:'#fff',digital:false},
+  {n:'Muthoot',c:'#D97706',t:'#fff',digital:false},
+  {n:'Fullerton',c:'#7C3AED',t:'#fff',digital:true},
+  {n:'Shriram',c:'#065F46',t:'#fff',digital:false},
+  {n:'Cholamandalam',c:'#BE185D',t:'#fff',digital:false},
+  {n:'AU Small Finance',c:'#0F766E',t:'#fff',digital:true},
+  {n:'Federal Bank',c:'#1D4ED8',t:'#fff',digital:false},
+  {n:'Ujjivan',c:'#7C2D12',t:'#fff',digital:true},
+];
+const banksGrid=document.getElementById('banksGrid');
+banks.forEach(b=>{
+  const abbr=b.n.split(' ').map(w=>w[0]).join('').slice(0,3);
+  const el=document.createElement('div');
+  el.className='bank-pill';
+  el.innerHTML=`
+    <div class="bp-logo" style="background:${b.c};color:${b.t};">${abbr}</div>
+    ${b.n}
+    ${b.digital?'<div class="bp-digital">Digital</div>':''}
+  `;
+  banksGrid.appendChild(el);
+});
+
+/* ---- STATS COUNTER ---- */
+function countUp(el,target,dur=1800){
+  const isFloat=target%1!==0,s=performance.now();
+  (function tick(now){
+    const p=Math.min((now-s)/dur,1),ease=1-Math.pow(1-p,4);
+    el.textContent=isFloat?(target*ease).toFixed(1):Math.floor(target*ease);
+    if(p<1)requestAnimationFrame(tick);
+  })(s);
+}
+const statsBand=document.querySelector('.stats-band');
+if(statsBand){
+  new IntersectionObserver(en=>{en.forEach(e=>{
+    if(e.isIntersecting&&!e.target.dataset.counted){
+      e.target.dataset.counted='1';
+      e.target.querySelectorAll('[data-target]').forEach(el=>countUp(el,+el.dataset.target));
+    }
+  });},{threshold:.5}).observe(statsBand);
+}
+
+/* ---- LOAN SLIDER (LANDING) ---- */
+const words=n=>{
+  if(n>=10000000)return(n/10000000).toFixed(1)+' Crore Rupees';
+  if(n>=100000)return(n/100000).toFixed(2).replace(/\.?0+$/,'')+' Lakh Rupees';
+  if(n>=1000)return(n/1000).toFixed(1)+' Thousand Rupees';
+  return n+' Rupees';
+};
+const fmtInr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+function updateSlider(v){
+  v=+v;
+  document.getElementById('sliderAmt').textContent=fmtInr(v);
+  document.getElementById('sliderWords').textContent=words(v);
+  document.getElementById('sliderBox').value=v;
+}
+function syncLoanSlider(v){document.getElementById('loanRange').value=v;updateSlider(v);}
+updateSlider(500000);
+
+/* App slider */
+function updateAppSlider(v){
+  v=+v;
+  document.getElementById('appSliderAmt').textContent=fmtInr(v);
+  document.getElementById('appSliderWords').textContent=words(v);
+  document.getElementById('appSliderBox').value=v;
+}
+function syncAppSlider(v){document.getElementById('appLoanRange').value=v;updateAppSlider(v);}
+updateAppSlider(158000);
+
+/* ---- SCROLL TO APPLY ---- */
+let selectedProd='personal';
+function scrollToApply(e,prod){
+  if(e)e.preventDefault();
+  if(prod)selectedProd=prod;
+  document.getElementById('apply-section').scrollIntoView({behavior:'smooth'});
+  // pre-select chip
+  if(prod){
+    document.querySelectorAll('.prod-chip').forEach(c=>c.classList.remove('sel'));
+    const map={'personal':0,'card':1,'business':2,'home':3,'education':4,'mf':5};
+    const chips=document.querySelectorAll('.prod-chip');
+    if(chips[map[prod]])chips[map[prod]].classList.add('sel');
+  }
+}
+
+/* ---- PRODUCT CHIPS ---- */
+function selProd(el,prod){
+  selectedProd=prod;
+  document.querySelectorAll('.prod-chip').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');
+}
+
+/* ---- FORM STEPS ---- */
+let currentStep=1;
+function updateStepUI(step){
+  for(let i=1;i<=4;i++){
+    const sc=document.getElementById('sc'+i);
+    if(!sc)continue;
+    sc.className='step-circle';
+    if(i<step)sc.classList.add('done');
+    else if(i===step)sc.classList.add('active');
+  }
+  for(let i=1;i<=3;i++){
+    const sl=document.getElementById('sl'+i);
+    if(!sl)continue;
+    sl.className='step-line';
+    if(i<step)sl.classList.add('done');
+  }
+}
+function goFormStep(step){
+  for(let i=1;i<=4;i++){
+    const p=document.getElementById('fp'+i);
+    if(p){p.classList.add('hidden');}
+  }
+  const target=document.getElementById('fp'+step);
+  if(target){target.classList.remove('hidden');}
+  currentStep=step;
+  updateStepUI(step);
+}
+
+/* ---- OTP ---- */
+function sendOTP(){
+  const ph=document.getElementById('f2phone').value;
+  if(ph.length<10){
+    document.getElementById('f2phone').style.borderColor='rgba(239,68,68,.5)';
+    setTimeout(()=>document.getElementById('f2phone').style.borderColor='',1500);
+    return;
+  }
+  document.getElementById('otpPhoneLabel').textContent='+91 '+ph;
+  document.getElementById('fp2-phone').style.display='none';
+  document.getElementById('fp2-otp').style.display='block';
+  updateStepUI(2);
+  setTimeout(()=>document.querySelector('.otp-b').focus(),100);
+}
+function resendOTP(){/* would re-trigger */}
+function verifyOTP(){goFormStep(3);}
+function otpNav(el,prevIdx,nextIdx){
+  const boxes=document.querySelectorAll('.otp-b');
+  if(el.value&&nextIdx!==null)boxes[nextIdx].focus();
+}
+
+/* ---- BRE (Landing Form) ---- */
+function runBRE(){
+  const name=document.getElementById('f3name').value||'User';
+  const firstChar=name.trim()[0]||'U';
+  // hide landing, show app
+  document.getElementById('view-landing').classList.remove('show');
+  document.getElementById('view-app').classList.add('show');
+  document.getElementById('appName').textContent=name.toUpperCase();
+  document.getElementById('appAvatar').textContent=firstChar.toUpperCase();
+  document.getElementById('appSub').textContent=selectedProd.charAt(0).toUpperCase()+selectedProd.slice(1)+' Application';
+  window.scrollTo(0,0);
+  // trigger BRE in app
+  setTimeout(()=>appRunBRE(),600);
+}
+
+/* ---- APP BRE ---- */
+const offersData=[
+  {bank:'CreditSea',abbr:'CS',bg:'#E0F2FE',fc:'#0369A1',rate:'10.0% p.a.',tenure:'Flexible',digital:true,insta:true},
+  {bank:'InCred Finance',abbr:'IC',bg:'#FFF7ED',fc:'#C2410C',rate:'13.49% p.a.',tenure:'Flexible',digital:true,insta:true},
+  {bank:'Aditya Birla Capital',abbr:'ABC',bg:'#FEF2F2',fc:'#B91C1C',rate:'12.99% p.a.',tenure:'Flexible',digital:true,insta:true},
+  {bank:'IDFC First Bank',abbr:'IDFC',bg:'#F5F3FF',fc:'#6D28D9',rate:'10.75% p.a.',tenure:'Flexible',digital:true,insta:true},
+  {bank:'Kotak Mahindra',abbr:'KMB',bg:'#FEF2F2',fc:'#991B1B',rate:'11.5% p.a.',tenure:'12–60 mo',digital:false,insta:false},
+  {bank:'L&T Finance',abbr:'L&T',bg:'#ECFDF5',fc:'#065F46',rate:'14.0% p.a.',tenure:'Up to 5 yrs',digital:false,insta:false},
+  {bank:'Bajaj Finance',abbr:'BFL',bg:'#FFF7ED',fc:'#92400E',rate:'13.0% p.a.',tenure:'Up to 7 yrs',digital:false,insta:false},
+];
+
+function buildOfferCard(o){
+  return `
+    <div class="offer-card${o.digital?' digital-loan':''}">
+      ${o.insta?'<div class="insta-badge">⚡ No Docs</div>':''}
+      <div class="oc-row1">
+        <div class="oc-bank">
+          <div class="oc-logo" style="background:${o.bg};color:${o.fc};">${o.abbr}</div>
+          <div>
+            <div class="oc-name">${o.bank}</div>
+            <div class="oc-type ${o.digital?'type-digital':'type-std'}">${o.digital?'⚡ Digital · No Docs':'Standard'}</div>
+          </div>
+        </div>
+        <button class="oc-apply" onclick="applyOffer(this,'${o.bank}')">Apply Now</button>
+      </div>
+      <div class="oc-stats">
+        <div class="oc-stat"><div class="ocs-label">Interest Rate</div><div class="ocs-val">${o.rate}</div></div>
+        <div class="oc-stat"><div class="ocs-label">Tenure</div><div class="ocs-val">${o.tenure}</div></div>
+      </div>
+    </div>`;
+}
+
+function appRunBRE(){
+  const list=document.getElementById('appOffersList');
+  const cnt=document.getElementById('appOfferCount');
+  cnt.textContent='Scanning…';
+  list.innerHTML=`
+    <div class="bre-loading">
+      <div class="bre-rings">
+        <div class="bre-ring"></div><div class="bre-ring"></div><div class="bre-ring"></div>
+      </div>
+      <div class="bre-t">BRE Scanning 34 Lenders</div>
+      <div class="bre-s">Soft pull only · Checking your profile<br/>against real-time bank criteria</div>
+      <div class="bre-scanning" id="scanList"></div>
+    </div>`;
+  const scanBanks=['CreditSea','InCred','HDFC','ICICI','Bajaj','Kotak','IDFC','L&T','Axis','Poonawalla','AU','Fullerton'];
+  const sl=document.getElementById('scanList');
+  scanBanks.forEach((b,i)=>{
+    setTimeout(()=>{
+      const d=document.createElement('div');
+      d.className='bre-scan-item';
+      d.style.animationDelay=i*.05+'s';
+      d.textContent='✓ '+b;
+      sl.appendChild(d);
+    },i*120);
+  });
+  setTimeout(()=>{
+    cnt.textContent='7 Matched';
+    list.innerHTML=offersData.map(buildOfferCard).join('');
+    list.style.animation='none';list.offsetHeight;
+    list.style.animation='riseIn .5s ease both';
+    // reattach cursor expand
+    list.querySelectorAll('.oc-apply').forEach(btn=>{
+      btn.addEventListener('mouseenter',()=>{csr.classList.add('expand');csrr.classList.add('expand');});
+      btn.addEventListener('mouseleave',()=>{csr.classList.remove('expand');csrr.classList.remove('expand');});
+    });
+  },2800);
+}
+
+/* ---- APPLY OFFER ---- */
+function applyOffer(btn,bankName){
+  btn.textContent='Applied ✓';
+  btn.disabled=true;
+  btn.style.background='rgba(0,200,150,.15)';
+  btn.style.color='var(--em)';
+  const card=btn.closest('.offer-card');
+  const conf=document.createElement('div');
+  conf.className='applied-confirm';
+  conf.innerHTML=`
+    <div class="ac-icon">✅</div>
+    <div><div class="ac-t">Sent to ${bankName}</div><div class="ac-s">Team will contact you within 24 hrs · Soft pull applied</div></div>`;
+  card.appendChild(conf);
+}
+
+/* ---- BACK TO LANDING ---- */
+function backToLanding(){
+  document.getElementById('view-app').classList.remove('show');
+  document.getElementById('view-landing').classList.add('show');
+  window.scrollTo(0,0);
+}
+
+/* ---- POPULATE APP OFFERS ON LOAD ---- */
+document.addEventListener('DOMContentLoaded',()=>{
+  const al=document.getElementById('appOffersList');
+  if(al) al.innerHTML=offersData.map(buildOfferCard).join('');
+  updateAppSlider(158000);
+});
+
+/* ESC close */
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&document.getElementById('view-app').classList.contains('show')) backToLanding();
+});
+</script>
+</body>
+</html>
